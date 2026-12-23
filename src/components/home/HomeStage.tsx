@@ -7,6 +7,7 @@ import { useNavigation } from "@/hooks/useNavigation";
 import { sizedImage } from "@/lib/imageUrl";
 import { scrollToY } from "@/lib/smoothScroll";
 import { coverOf } from "@/data/covers";
+import Loader, { type LoaderHandle } from "./Loader";
 import { MARK } from "./mark";
 import { StageRenderer, StageFrame } from "./stageRenderer";
 import type { HomeProject } from "./types";
@@ -26,6 +27,8 @@ const BANDS: [number, number, number][] = [
   [0.086, 0.196, 0.91],
   [1.0, 0.31, 0.149],
 ];
+
+const coverFor = (p: HomeProject) => coverOf(p.href.split("/").pop() ?? "", p.image, p.phone);
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -128,6 +131,7 @@ export default function HomeStage({
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const bioRef = useRef<HTMLDivElement>(null);
+  const loader = useRef<LoaderHandle>(null);
   const [active, setActive] = useState(-1);
   const [fallback, setFallback] = useState(false);
   const { handleNavigation } = useNavigation();
@@ -144,11 +148,11 @@ export default function HomeStage({
     const html = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const renderer = StageRenderer.create(surface);
-    const covers = projects.map(coverOf);
-    const shadeOf = (i: number) => (covers[i] ? 0.5 : 0.82);
+    const covers = projects.map(coverFor);
+    const shadeOf = (i: number) => (covers[i].designed ? 0.5 : 0.82);
     // Keng ekranda muqova past-balanddan kesiladi: ekranlar turgan yuqori qismi qolsin
     const focusOf = (i: number) => {
-      if (!covers[i]) return 0.5;
+      if (!covers[i]?.designed) return 0.5;
       const shown = Math.min(1, COVER_ASPECT / (layout.width / layout.height));
       return 0.5 - ((1 - shown) / 2) * 0.8;
     };
@@ -230,13 +234,15 @@ export default function HomeStage({
         .to(state, { open: 1, duration: 0.7, ease: "power3.out" }, 0.8);
     };
 
+    const open = () => void (loader.current?.finish() ?? Promise.resolve()).then(reveal);
+
     // Yuklanish: pastki chiziq haqiqiy progress bilan to'ladi
     let blinkTimer: ReturnType<typeof setInterval> | undefined;
     if (renderer) {
       const tall = window.innerWidth < window.innerHeight * 0.8;
       const source = (p: HomeProject) => {
-        const cover = coverOf(p);
-        return cover ? (tall ? cover.tall : cover.wide) : p.image;
+        const cover = coverFor(p);
+        return (tall && cover.tall) || cover.wide;
       };
       const size = window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5) > 1300 ? 2000 : 1280;
       let done = 0;
@@ -253,6 +259,7 @@ export default function HomeStage({
         job.then(() => {
           done += 1;
           html.style.setProperty("--nav-load", String(done / first.length));
+          loader.current?.progress(done / first.length);
         })
       );
       const patience = new Promise((resolve) => setTimeout(resolve, 6000));
@@ -260,7 +267,7 @@ export default function HomeStage({
         if (disposed) return;
         projects.slice(2).forEach((p, i) => load(i + 2, source(p), size));
         html.style.setProperty("--nav-load", "1");
-        reveal();
+        open();
       });
       if (!reduced) {
         blinkTimer = setInterval(() => {
@@ -270,7 +277,7 @@ export default function HomeStage({
     } else {
       gsap.delayedCall(0, () => setFallback(true));
       html.style.setProperty("--nav-load", "1");
-      reveal();
+      open();
     }
 
     const scrolled = () => -root.getBoundingClientRect().top / layout.height;
@@ -419,63 +426,66 @@ export default function HomeStage({
   };
 
   return (
-    <section
-      ref={section}
-      className="stage"
-      data-nav-theme="light"
-      data-fallback={fallback || undefined}
-      style={{ "--stage-length": total + 1 } as React.CSSProperties}
-    >
-      <div className="stage__sticky">
-        <canvas ref={canvas} className="stage__canvas" aria-hidden="true" />
+    <>
+      <Loader ref={loader} />
+      <section
+        ref={section}
+        className="stage"
+        data-nav-theme="light"
+        data-fallback={fallback || undefined}
+        style={{ "--stage-length": total + 1 } as React.CSSProperties}
+      >
+        <div className="stage__sticky">
+          <canvas ref={canvas} className="stage__canvas" aria-hidden="true" />
 
-        {fallback &&
-          projects.map((p, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.id} className="stage__still" data-on={i === active || undefined} src={sizedImage(coverOf(p)?.wide ?? p.image, 1600)} alt="" />
-          ))}
-
-        <div ref={bioRef} className="stage__bio">
-          <h1 className="sr-only">Muhammad Obloqulov, digital designer va creative developer</h1>
-          <p>{bio}</p>
-        </div>
-
-        <button type="button" className="stage__enter" onClick={() => jumpTo(0)}>
-          <span>Loyihalarni ko‘rish</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3v17M5 13l7 7 7-7" />
-          </svg>
-        </button>
-
-        <div className="stage__projects" data-on={active >= 0 || undefined}>
-          {projects.map((p, i) => (
-            <Link
-              key={p.id}
-              href={p.href}
-              onClick={handleNavigation(p.href)}
-              className="project"
-              data-state={i === active ? "on" : i < active ? "past" : "next"}
-              tabIndex={i === active ? 0 : -1}
-              aria-hidden={i !== active}
-            >
-              <span className="project__meta">
-                <span>{p.category}</span>
-                <span>{p.year}</span>
-              </span>
-              <span className="project__title">
-                <span>{p.title}</span>
-              </span>
-            </Link>
-          ))}
-          <div className="stage__index">
-            {projects.map((p, i) => (
-              <button key={p.id} type="button" data-on={i === active || undefined} onClick={() => jumpTo(i)}>
-                {p.title}
-              </button>
+          {fallback &&
+            projects.map((p, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.id} className="stage__still" data-on={i === active || undefined} src={sizedImage(coverFor(p).wide, 1600)} alt="" />
             ))}
+
+          <div ref={bioRef} className="stage__bio">
+            <h1 className="sr-only">Muhammad Obloqulov, digital designer va creative developer</h1>
+            <p>{bio}</p>
+          </div>
+
+          <button type="button" className="stage__enter" onClick={() => jumpTo(0)}>
+            <span>Loyihalarni ko‘rish</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v17M5 13l7 7 7-7" />
+            </svg>
+          </button>
+
+          <div className="stage__projects" data-on={active >= 0 || undefined}>
+            {projects.map((p, i) => (
+              <Link
+                key={p.id}
+                href={p.href}
+                onClick={handleNavigation(p.href)}
+                className="project"
+                data-state={i === active ? "on" : i < active ? "past" : "next"}
+                tabIndex={i === active ? 0 : -1}
+                aria-hidden={i !== active}
+              >
+                <span className="project__meta">
+                  <span>{p.category}</span>
+                  <span>{p.year}</span>
+                </span>
+                <span className="project__title">
+                  <span>{p.title}</span>
+                </span>
+              </Link>
+            ))}
+            <div className="stage__index">
+              {projects.map((p, i) => (
+                <button key={p.id} type="button" data-on={i === active || undefined} onClick={() => jumpTo(i)}>
+                  {p.title}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
