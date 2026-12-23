@@ -336,7 +336,7 @@
 
 .glyph__look { animation: glyph-look 6s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
 .glyph__left { animation: glyph-left 3.6s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
-.glyph__spin { animation: glyph-spin 7s linear infinite; transform-origin: 161px 161px; }
+.glyph__trail { animation: glyph-trail 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
 .glyph__bar { animation: glyph-bar 5s cubic-bezier(0.7, 0, 0.2, 1) infinite; transform-origin: 0 0; }
 
 @keyframes glyph-look {
@@ -348,7 +348,10 @@
   0%, 60%, 100% { translate: 0; }
   30% { translate: -26px; }
 }
-@keyframes glyph-spin { to { transform: rotate(360deg); } }
+@keyframes glyph-trail {
+  from { transform: translateX(var(--near)); }
+  to { transform: translateX(var(--far)); }
+}
 @keyframes glyph-bar {
   0%, 70%, 100% { transform: none; }
   82% { transform: scaleX(0.02); }

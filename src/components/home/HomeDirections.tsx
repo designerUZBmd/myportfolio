@@ -1,12 +1,32 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { sizedImage, sizedSrcSet } from "@/lib/imageUrl";
 import { useScene, SceneFrame } from "./useScene";
 import type { HomeDirection } from "./types";
 
 const O = "M185.641 0C216.27 0 242.968 4.352 265.733 13.056C288.912 21.345 308.159 32.743 323.474 47.25C339.202 61.756 350.999 78.75 358.863 98.23C366.728 117.71 370.66 138.641 370.66 161.023C370.66 183.404 366.728 204.335 358.863 223.815C350.999 243.295 339.202 260.289 323.474 274.795C308.159 289.302 288.912 300.907 265.733 309.611C242.968 317.9 216.27 322.045 185.641 322.045C155.011 322.045 128.107 317.9 104.928 309.611C81.749 300.907 62.295 289.302 46.566 274.795C31.251 260.289 19.662 243.295 11.797 223.815C3.933 204.335 0 183.404 0 161.023C0 138.641 3.933 117.71 11.797 98.23C19.662 78.75 31.251 61.756 46.566 47.25C62.295 32.743 81.749 21.345 104.928 13.056C128.107 4.352 155.011 0 185.641 0Z";
 const V = "M370.66 0L224.76 309.61H145.91L0 0H85.68L185.64 212L284.98 0H370.66Z";
+
+/**
+ * O ortidagi izlar: har bir iz tashqi va ichki ellipsdan iborat, eng uzog'i birinchi chiziladi.
+ * Juftlik: yig'ilgan va cho'zilgan holatdagi siljish.
+ */
+const TRAIL: [number, number][] = (() => {
+  const edges: [number, number][] = [];
+  let near = 0;
+  let far = 0;
+  [30, 24, 18, 12, 7].forEach((width, i) => {
+    const gap = 9 + 2.5 * i;
+    near += gap * 0.62;
+    far += gap;
+    edges.unshift([near, far]);
+    near += width * 0.5;
+    far += width;
+    edges.unshift([near, far]);
+  });
+  return edges;
+})();
 
 /** Belgilar faqat logotip bo'laklaridan yig'ilgan: O, V va pastki chiziq */
 function Glyph({ kind }: { kind: number }) {
@@ -29,14 +49,23 @@ function Glyph({ kind }: { kind: number }) {
           <path d="M335 322L372 0H434L397 322Z" fill="currentColor" />
         </svg>
       );
-    case 2: // aylanayotgan halqalar
+    case 2: // harakatdagi O: ortida uzoqlashgan sari yupqalashadigan izlar, hajm va harakat
       return (
-        <svg viewBox="0 0 322 322" aria-hidden="true">
-          {[0, 60, 120].map((a) => (
-            <g key={a} transform={`rotate(${a} 161 161)`}>
-              <ellipse cx="161" cy="161" rx="146" ry="62" fill="none" stroke="currentColor" strokeWidth="27" className="glyph__spin" />
-            </g>
+        <svg viewBox="0 0 423 300" aria-hidden="true">
+          {TRAIL.map(([near, far], i) => (
+            <ellipse
+              key={i}
+              cx="115"
+              cy="150"
+              rx="115"
+              ry="150"
+              fill={i % 2 ? undefined : "currentColor"}
+              className={i % 2 ? "glyph__trail glyph__hole" : "glyph__trail"}
+              style={{ "--near": `${near}px`, "--far": `${far}px` } as CSSProperties}
+            />
           ))}
+          <ellipse cx="115" cy="150" rx="115" ry="150" fill="currentColor" />
+          <ellipse rx="138.6" ry="82.4" transform="translate(115 150) scale(0.62 0.93) rotate(45)" className="glyph__hole" />
         </svg>
       );
     default: // to'liq belgi
