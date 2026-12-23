@@ -206,7 +206,7 @@
   pointer-events: auto;
 }
 
-.stage__index button {
+.stage__index :is(button, a) {
   background: none;
   border: 0;
   padding: 0.5rem 0;
@@ -220,6 +220,7 @@
   transition: opacity 0.3s ease;
 }
 
+.stage__index a,
 .stage__index button:hover,
 .stage__index button[data-on] {
   opacity: 1;
@@ -227,6 +228,13 @@
 
 .stage__index button[data-on] {
   box-shadow: inset 0 -3px 0 #fff;
+}
+
+.stage__index a {
+  margin-left: 0.6rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 /* --- 2. Yondashuv ---------------------------------------------------------- */

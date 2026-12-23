@@ -482,6 +482,9 @@ export default function HomeStage({
                   {p.title}
                 </button>
               ))}
+              <Link href="/portfolio" onClick={handleNavigation("/portfolio")} tabIndex={active >= 0 ? 0 : -1}>
+                Barcha loyihalar
+              </Link>
             </div>
           </div>
         </div>

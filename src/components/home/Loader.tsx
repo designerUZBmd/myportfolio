@@ -67,7 +67,7 @@ export default function Loader({ ref }: { ref: React.Ref<LoaderHandle> }) {
           }
           const { width, height } = el.getBoundingClientRect();
           // Ellipsning kichik yarim o'qi ham ekran burchagigacha yetadigan o'lcham
-          const cover = (Math.hypot(width, height) / 2 / Math.min(width, height)) * 100 * 1.04;
+          const cover = (Math.hypot(width, height) / 2 / Math.max(1, Math.min(width, height))) * 100 * 1.04;
           const wide = { rx: cover / RATIO, ry: cover };
           const spent = (performance.now() - begun) / 1000;
           const grow = { attr: wide, duration: 1.05, ease: "power4.in" };
