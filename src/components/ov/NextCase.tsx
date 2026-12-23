@@ -4,16 +4,15 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useNavigation } from "@/hooks/useNavigation";
-import { coverOf, toneOf } from "@/data/covers";
+import { toneOf, type Cover } from "@/data/covers";
 import CoverMedia from "./CoverMedia";
 import { eyeClip } from "./eyeClip";
 import { caseEye, titleSize } from "./caseStage";
 
 /** Keyingi loyiha: uning sahifasi boshi bilan bir xil kadr, shuning uchun o'tish uzilmaydi */
-export default function NextCase({ title, href, url }: { title: string; href: string; url: string }) {
+export default function NextCase({ title, href, cover }: { title: string; href: string; cover: Cover }) {
   const root = useRef<HTMLAnchorElement>(null);
   const { handleNavigation } = useNavigation();
-  const cover = coverOf({ href });
   const { background, theme } = toneOf(cover);
 
   useEffect(() => {
@@ -52,7 +51,7 @@ export default function NextCase({ title, href, url }: { title: string; href: st
       <span className="next-case__label">Keyingi loyiha</span>
       <span className="case-stage__title">{title}</span>
       <span className="case-stage__cover" aria-hidden="true">
-        <CoverMedia cover={cover} url={url} />
+        <CoverMedia cover={cover} />
       </span>
     </Link>
   );

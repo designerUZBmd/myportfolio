@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { triggerRevalidate } from "@/lib/revalidate";
 import { PortfolioCase } from "@/types/database";
 
 export default function AdminPortfolioPage() {
@@ -55,6 +56,7 @@ export default function AdminPortfolioPage() {
 
     if (!error) {
       setItems((prev) => prev.filter((i) => i.id !== id));
+      triggerRevalidate();
     } else {
       alert("O‘chirishda xatolik yuz berdi: " + error.message);
     }
@@ -71,6 +73,7 @@ export default function AdminPortfolioPage() {
       setItems((prev) =>
         prev.map((i) => (i.id === item.id ? { ...i, is_published: nextStatus } : i))
       );
+      triggerRevalidate();
     }
   }
 

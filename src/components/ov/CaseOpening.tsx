@@ -28,7 +28,7 @@ export default function CaseOpening({
   children,
 }: {
   title: string;
-  cover?: Cover;
+  cover: Cover;
   children: React.ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);

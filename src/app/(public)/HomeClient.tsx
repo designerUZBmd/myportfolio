@@ -3,6 +3,7 @@
 import "./page.css";
 import type { HomeSettings } from "@/types/database";
 import type { HomeBrand, HomeDirection, HomeProject } from "@/components/home/types";
+import type { Contacts } from "@/lib/siteContent";
 import fallback from "@/data/homeFallback.json";
 import HomeStage from "@/components/home/HomeStage";
 import HomeStatement from "@/components/home/HomeStatement";
@@ -17,6 +18,7 @@ interface HomeClientProps {
   initialProjects?: HomeProject[];
   initialDirections?: HomeDirection[];
   initialBrands?: HomeBrand[];
+  contacts: Contacts;
 }
 
 const filled = <T,>(list: T[] | undefined | null, spare: T[]): T[] =>
@@ -27,6 +29,7 @@ export default function HomeClient({
   initialProjects,
   initialDirections,
   initialBrands,
+  contacts,
 }: HomeClientProps) {
   useNavTheme();
   const spare = fallback.settings;
@@ -51,7 +54,7 @@ export default function HomeClient({
         label={(s?.brands_label || spare.brands_label).replace(/\s*\/\s*$/, "")}
         brands={filled(initialBrands, fallback.brands)}
       />
-      <HomeFooter statement={s?.footer_statement || spare.footer_statement} />
+      <HomeFooter statement={s?.footer_statement || spare.footer_statement} contacts={contacts} />
     </main>
   );
 }

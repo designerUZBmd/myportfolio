@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useNavTheme } from "@/components/home/useNavTheme";
 import WatchingEye from "@/components/contact/WatchingEye";
-import contacts from "@/data/contacts.json";
+import type { Contacts } from "@/lib/siteContent";
 import "./contact.css";
 
 const SERVICES = ["Web design", "Mobile app", "3D & Spatial", "Branding", "Design system", "Development"];
@@ -12,7 +12,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const EMPTY = { name: "", contact: "", message: "" };
 
-export default function ContactClient() {
+export default function ContactClient({ contacts }: { contacts: Contacts }) {
   useNavTheme({ inner: true });
   const [form, setForm] = useState(EMPTY);
   const [services, setServices] = useState<string[]>([]);

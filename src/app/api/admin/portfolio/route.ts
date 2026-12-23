@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { refreshSite } from "@/lib/refreshSite";
 
 function getSupabaseServerClient(req: NextRequest) {
   const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://bwuelpuepfmptrekvejc.supabase.co";
@@ -45,7 +45,7 @@ export async function PUT(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { id, livePath, ...updateFields } = body;
+    const { id, ...updateFields } = body;
 
     if (!id) {
       return NextResponse.json(
@@ -82,13 +82,7 @@ export async function PUT(req: NextRequest) {
     }
 
     // Revalidate paths immediately
-    if (livePath) {
-      revalidatePath(livePath);
-    }
-    revalidatePath("/portfolio");
-    revalidatePath("/");
-    revalidateTag("portfolio", "max");
-    revalidateTag("home", "max");
+    refreshSite();
 
     return NextResponse.json({
       success: true,
@@ -125,8 +119,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
-    const { livePath, ...newCaseData } = body;
+    const newCaseData = await req.json();
 
     console.log(`[API Portfolio POST] Creating new case by ${user.email}`);
 
@@ -151,13 +144,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Revalidate
-    if (livePath) {
-      revalidatePath(livePath);
-    }
-    revalidatePath("/portfolio");
-    revalidatePath("/");
-    revalidateTag("portfolio", "max");
-    revalidateTag("home", "max");
+    refreshSite();
 
     return NextResponse.json({
       success: true,

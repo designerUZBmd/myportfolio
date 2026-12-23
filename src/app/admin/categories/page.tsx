@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { triggerRevalidate } from "@/lib/revalidate";
 
 type Category = {
   id: string;
@@ -90,6 +91,7 @@ export default function AdminCategoriesPage() {
       setTitle("");
       setSlug("");
       fetchCategories();
+      triggerRevalidate();
     } else {
       alert("Kategoriya yaratishda xatolik: " + error.message);
     }
@@ -121,6 +123,7 @@ export default function AdminCategoriesPage() {
 
     if (!error) {
       setCategories((prev) => prev.filter((c) => c.id !== id));
+      triggerRevalidate();
     } else {
       alert("O‘chirishda xatolik: " + error.message);
     }

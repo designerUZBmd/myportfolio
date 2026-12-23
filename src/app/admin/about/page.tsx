@@ -177,7 +177,7 @@ export default function AdminAboutPage() {
       });
 
       if (error) throw error;
-      await triggerRevalidate({ tag: "about", path: "/about" });
+      await triggerRevalidate();
 
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 4000);

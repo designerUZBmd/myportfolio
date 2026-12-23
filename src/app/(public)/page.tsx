@@ -1,6 +1,8 @@
 import HomeClient from "./HomeClient";
 import { supabase } from "@/lib/supabase";
 import { unstable_cache } from "next/cache";
+import { phoneCoverOf } from "@/data/covers";
+import { getContacts } from "@/lib/siteContent";
 import { HomeSettings } from "@/types/database";
 import type { HomeBrand, HomeDirection, HomeProject } from "@/components/home/types";
 
@@ -37,6 +39,7 @@ const getCachedHomeData = unstable_cache(
               year,
               cover_url,
               cover_type,
+              gallery,
               excerpt,
               is_published,
               is_featured,
@@ -71,6 +74,7 @@ const getCachedHomeData = unstable_cache(
             category: categoryTitle,
             year: item.year ? String(item.year) : "",
             image: item.cover_url || "/images/process1.jpg",
+            phone: phoneCoverOf(item.gallery),
             href: `/portfolio/${categorySlug}/${item.slug}`,
           };
         }
@@ -87,7 +91,10 @@ const getCachedHomeData = unstable_cache(
 );
 
 export default async function Home() {
-  const { settings, directions, brands, projects } = await getCachedHomeData();
+  const [{ settings, directions, brands, projects }, contacts] = await Promise.all([
+    getCachedHomeData(),
+    getContacts(),
+  ]);
 
   return (
     <HomeClient
@@ -95,6 +102,7 @@ export default async function Home() {
       initialProjects={projects}
       initialDirections={directions}
       initialBrands={brands}
+      contacts={contacts}
     />
   );
 }

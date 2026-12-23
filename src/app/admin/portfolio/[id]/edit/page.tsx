@@ -5,6 +5,8 @@ import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import GalleryManager, { GalleryItem } from "@/components/admin/GalleryManager";
+import { screensOf } from "@/data/caseShots";
+import { coverOf, phoneCoverOf, withPhoneCover } from "@/data/covers";
 import MediaInputWithPicker from "@/components/admin/MediaInputWithPicker";
 
 type Category = {
@@ -34,6 +36,7 @@ export default function EditPortfolioPage() {
   const [slug, setSlug] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [coverUrl, setCoverUrl] = useState("");
+  const [phoneCover, setPhoneCover] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [description, setDescription] = useState("");
   const [year, setYear] = useState<number>(new Date().getFullYear());
@@ -68,14 +71,17 @@ export default function EditPortfolioPage() {
         setTitle(data.title || "");
         setSlug(data.slug || "");
         setCategoryId(data.category_id || (catData?.[0]?.id ?? ""));
-        setCoverUrl(data.cover_url || "");
+        // Forma saytda hozir ko'rinib turgan rasmlarni ko'rsatadi
+        const cover = coverOf(data.slug, data.cover_url, phoneCoverOf(data.gallery));
+        setCoverUrl(cover.wide);
+        setPhoneCover(cover.tall ?? "");
         setExcerpt(data.excerpt || "");
         setDescription(data.description || "");
         setYear(data.year || new Date().getFullYear());
         setIsPublished(data.is_published ?? true);
         setIsFeatured(data.is_featured ?? false);
         setSections(data.sections || []);
-        setGallery(data.gallery || []);
+        setGallery(screensOf(data.slug, data.gallery));
       } catch (err) {
         console.error("Init error:", err);
       } finally {
@@ -157,15 +163,11 @@ export default function EditPortfolioPage() {
     setSaving(true);
 
     try {
-      const selectedCat = categories.find((c) => c.id === categoryId);
-      const livePath = `/portfolio/${selectedCat?.slug || "general"}/${slug.trim()}`;
-
       const res = await fetch("/api/admin/portfolio", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id,
-          livePath,
           title: title.trim(),
           slug: slug.trim(),
           category_id: categoryId,
@@ -176,7 +178,7 @@ export default function EditPortfolioPage() {
           is_published: isPublished,
           is_featured: isFeatured,
           sections: sections.filter((s) => s.title.trim() || s.content.trim()),
-          gallery,
+          gallery: withPhoneCover(gallery, phoneCover),
         }),
       });
 
@@ -339,6 +341,15 @@ export default function EditPortfolioPage() {
             mediaType="image"
             placeholder="https://res.cloudinary.com/..."
             helperText="Cloudinary kutubxonasidan mavjud rasmni tanlang yoki kompyuterdan yangisini yuklang"
+          />
+
+          <MediaInputWithPicker
+            label="Telefon uchun muqova (tik, 9:16)"
+            value={phoneCover}
+            onChange={setPhoneCover}
+            mediaType="image"
+            placeholder="https://res.cloudinary.com/..."
+            helperText="Telefonda shu rasm chiqadi. Bo‘sh qolsa, asosiy muqova ishlatiladi"
           />
         </div>
 

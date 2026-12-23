@@ -5,12 +5,19 @@ import { useNavTheme } from "@/components/home/useNavTheme";
 import HomeFooter from "@/components/home/HomeFooter";
 import Lens from "@/components/home/Lens";
 import AboutChapter, { type ChapterTone } from "@/components/about/AboutChapter";
-import home from "@/data/homeFallback.json";
 import "./about.css";
 
 const TONES: ChapterTone[] = ["paper", "cobalt", "flame", "ink", "sky"];
 
-export default function AboutClient({ settings }: { settings: AboutSettings }) {
+export default function AboutClient({
+  settings,
+  portrait,
+  statement,
+}: {
+  settings: AboutSettings;
+  portrait: string;
+  statement: string;
+}) {
   useNavTheme({ inner: true });
 
   return (
@@ -23,7 +30,7 @@ export default function AboutClient({ settings }: { settings: AboutSettings }) {
             </span>
           ))}
         </h1>
-        <Lens className="about__portrait" src={home.settings.hero_image} alt="Muhammad Obloqulov" sizes="50vw" />
+        <Lens className="about__portrait" src={portrait} alt="Muhammad Obloqulov" sizes="50vw" />
       </header>
 
       {settings.sections.map((section, i) => (
@@ -47,7 +54,7 @@ export default function AboutClient({ settings }: { settings: AboutSettings }) {
         </a>
       </section>
 
-      <HomeFooter statement={home.settings.footer_statement} contacts={settings} />
+      <HomeFooter statement={statement} contacts={settings} />
     </main>
   );
 }

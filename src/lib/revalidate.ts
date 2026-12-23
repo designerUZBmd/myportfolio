@@ -1,10 +1,7 @@
-export async function triggerRevalidate(options: { path?: string; tag?: string } = {}) {
+/** Admin paneldan saqlangandan keyin saytning keshini yangilaydi */
+export async function triggerRevalidate() {
   try {
-    await fetch("/api/revalidate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(options),
-    });
+    await fetch("/api/revalidate", { method: "POST" });
   } catch (e) {
     console.warn("Revalidation call failed:", e);
   }

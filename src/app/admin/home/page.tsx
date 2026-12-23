@@ -65,7 +65,6 @@ export default function AdminHomePage() {
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadingProcessIndex, setUploadingProcessIndex] = useState<number | null>(null);
   const [uploadingMarquee, setUploadingMarquee] = useState(false);
-  const [uploadingEditorial, setUploadingEditorial] = useState<string | null>(null);
 
   // Directions CRUD states
   const [directionsList, setDirectionsList] = useState<Direction[]>([]);
@@ -209,7 +208,7 @@ export default function AdminHomePage() {
         .upsert(payload, { onConflict: "id" });
 
       if (error) throw error;
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
       alert("Bosh sahifa sozlamalari muvaffaqiyatli saqlandi!");
     } catch (err: any) {
       console.error("Save error:", err);
@@ -283,7 +282,7 @@ export default function AdminHomePage() {
       resetDirectionForm();
       const { data } = await supabase.from("directions").select("*").order("order");
       if (data) setDirectionsList(data);
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
     } catch (err: any) {
       alert("Xatolik: " + err.message);
     } finally {
@@ -298,7 +297,7 @@ export default function AdminHomePage() {
       if (error) throw error;
       setDirectionsList((prev) => prev.filter((d) => d.id !== id));
       if (editingDirectionId === id) resetDirectionForm();
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
     } catch (err: any) {
       alert("Xatolik: " + err.message);
     }
@@ -315,7 +314,7 @@ export default function AdminHomePage() {
       setDirectionsList((prev) =>
         prev.map((d) => (d.id === item.id ? { ...d, is_active: updated } : d))
       );
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
     } catch (err) {
       alert("Holatni o‘zgartirishda xatolik");
     }
@@ -381,7 +380,7 @@ export default function AdminHomePage() {
       resetBrandForm();
       const { data } = await supabase.from("brands").select("*").order("order");
       if (data) setBrandsList(data);
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
     } catch (err: any) {
       alert("Xatolik: " + err.message);
     } finally {
@@ -396,7 +395,7 @@ export default function AdminHomePage() {
       if (error) throw error;
       setBrandsList((prev) => prev.filter((b) => b.id !== id));
       if (editingBrandId === id) resetBrandForm();
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
     } catch (err: any) {
       alert("Xatolik: " + err.message);
     }
@@ -413,7 +412,7 @@ export default function AdminHomePage() {
       setBrandsList((prev) =>
         prev.map((b) => (b.id === item.id ? { ...b, is_active: updated } : b))
       );
-      await triggerRevalidate({ tag: "home", path: "/" });
+      await triggerRevalidate();
     } catch (err) {
       alert("Holatni o‘zgartirishda xatolik");
     }
@@ -516,17 +515,6 @@ export default function AdminHomePage() {
 
                 <div className="admin-form-row" style={{ alignItems: "flex-start" }}>
                   <div style={{ flex: 2 }}>
-                    <div className="admin-form-group">
-                      <label className="admin-form-label">Tepa Belgisi / Prefiks</label>
-                      <input
-                        type="text"
-                        value={heroLabel}
-                        onChange={(e) => setHeroLabel(e.target.value)}
-                        placeholder="SALOM /"
-                        className="admin-input"
-                      />
-                    </div>
-
                     <div className="admin-form-group">
                       <label className="admin-form-label">Asosiy Surat (Photo)</label>
                       <input
@@ -657,47 +645,6 @@ export default function AdminHomePage() {
                   </div>
                 </div>
               </div>
-
-              {/* 1.3 Portfolio Bo‘limi Tugmasi */}
-              <div className="admin-card">
-                <h2 style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 1.25rem 0", textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: "1px solid #eee", paddingBottom: "0.75rem" }}>
-                  3. Portfolio Ro‘yxati Oxiridagi Tugma Matnlari
-                </h2>
-                <div className="admin-form-row">
-                  <div className="admin-form-group">
-                    <label className="admin-form-label">Asosiy Matn (Title)</label>
-                    <input
-                      type="text"
-                      value={portfolioBtnTitle}
-                      onChange={(e) => setPortfolioBtnTitle(e.target.value)}
-                      placeholder="Barcha loyihalar"
-                      className="admin-input"
-                    />
-                  </div>
-
-                  <div className="admin-form-group">
-                    <label className="admin-form-label">Kategoriya Yozuvi (Category)</label>
-                    <input
-                      type="text"
-                      value={portfolioBtnCategory}
-                      onChange={(e) => setPortfolioBtnCategory(e.target.value)}
-                      placeholder="Portfolio arxivi"
-                      className="admin-input"
-                    />
-                  </div>
-
-                  <div className="admin-form-group">
-                    <label className="admin-form-label">Yil / O‘ng Yozuv (Year/Status)</label>
-                    <input
-                      type="text"
-                      value={portfolioBtnYear}
-                      onChange={(e) => setPortfolioBtnYear(e.target.value)}
-                      placeholder="Arxiv"
-                      className="admin-input"
-                    />
-                  </div>
-                </div>
-              </div>
             </div>
           )}
 
@@ -713,7 +660,7 @@ export default function AdminHomePage() {
                     <h2 style={{ fontSize: "1.05rem", fontWeight: 700, margin: 0, textTransform: "uppercase", letterSpacing: "0.04em" }}>
                       Marquee Harakatlanuvchi Rasmlari ({marqueeImages.length})
                     </h2>
-                    <span className="admin-form-helper">Yo‘nalishlar tepasida cheksiz aylanib turuvchi suratlar</span>
+                    <span className="admin-form-helper">Yo‘nalishlardan keyin aylanib turuvchi rasmlar</span>
                   </div>
 
                   <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -775,119 +722,17 @@ export default function AdminHomePage() {
               {/* 2.2 Editorial Banner 4 ta Surat va Bayonot */}
               <div className="admin-card">
                 <h2 style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 1.25rem 0", textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: "1px solid #eee", paddingBottom: "0.75rem" }}>
-                  Editorial Banner (4 ta Asosiy Surat va Falsafa Matni)
+                  Aylanuvchi rasmlar o‘rtasidagi matn
                 </h2>
 
                 <div className="admin-form-group">
-                  <label className="admin-form-label">&quot;Murakkab g‘oyalardan...&quot; Bayonoti (Scroll so‘zma-so‘z animatsiyasi)</label>
+                  <label className="admin-form-label">Matn</label>
                   <textarea
                     value={directionsStatement}
                     onChange={(e) => setDirectionsStatement(e.target.value)}
                     rows={3}
                     className="admin-textarea"
                   />
-                </div>
-
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1.25rem", marginTop: "1.25rem" }}>
-                  {/* Left image */}
-                  <div style={{ border: "1px solid #eee", padding: "1rem", backgroundColor: "#fafafa" }}>
-                    <span style={{ fontSize: "0.75rem", fontWeight: 700, display: "block", marginBottom: "0.5rem" }}>
-                      Chapdagi Katta Surat (28vw)
-                    </span>
-                    <div style={{ width: "100%", height: "130px", position: "relative", marginBottom: "0.75rem", overflow: "hidden" }}>
-                      <Image src={editorialLeft} alt="Editorial Left" fill style={{ objectFit: "cover" }} />
-                    </div>
-                    <label className="admin-btn admin-btn--secondary admin-btn--sm" style={{ width: "100%", cursor: "pointer" }}>
-                      {uploadingEditorial === "left" ? "Yuklanmoqda..." : "📁 Almashtirish"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={async (e) => {
-                          if (!e.target.files?.[0]) return;
-                          setUploadingEditorial("left");
-                          const url = await uploadFile(e.target.files[0]);
-                          if (url) setEditorialLeft(url);
-                          setUploadingEditorial(null);
-                        }}
-                        style={{ display: "none" }}
-                      />
-                    </label>
-                  </div>
-
-                  {/* Tall image */}
-                  <div style={{ border: "1px solid #eee", padding: "1rem", backgroundColor: "#fafafa" }}>
-                    <span style={{ fontSize: "0.75rem", fontWeight: 700, display: "block", marginBottom: "0.5rem" }}>
-                      1-Baland Surat (Tall)
-                    </span>
-                    <div style={{ width: "100%", height: "130px", position: "relative", marginBottom: "0.75rem", overflow: "hidden" }}>
-                      <Image src={editorialTall} alt="Editorial Tall" fill style={{ objectFit: "cover" }} />
-                    </div>
-                    <label className="admin-btn admin-btn--secondary admin-btn--sm" style={{ width: "100%", cursor: "pointer" }}>
-                      {uploadingEditorial === "tall" ? "Yuklanmoqda..." : "📁 Almashtirish"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={async (e) => {
-                          if (!e.target.files?.[0]) return;
-                          setUploadingEditorial("tall");
-                          const url = await uploadFile(e.target.files[0]);
-                          if (url) setEditorialTall(url);
-                          setUploadingEditorial(null);
-                        }}
-                        style={{ display: "none" }}
-                      />
-                    </label>
-                  </div>
-
-                  {/* Short 1 */}
-                  <div style={{ border: "1px solid #eee", padding: "1rem", backgroundColor: "#fafafa" }}>
-                    <span style={{ fontSize: "0.75rem", fontWeight: 700, display: "block", marginBottom: "0.5rem" }}>
-                      2-Qisqa Surat (Short 1)
-                    </span>
-                    <div style={{ width: "100%", height: "130px", position: "relative", marginBottom: "0.75rem", overflow: "hidden" }}>
-                      <Image src={editorialShort1} alt="Editorial Short 1" fill style={{ objectFit: "cover" }} />
-                    </div>
-                    <label className="admin-btn admin-btn--secondary admin-btn--sm" style={{ width: "100%", cursor: "pointer" }}>
-                      {uploadingEditorial === "short1" ? "Yuklanmoqda..." : "📁 Almashtirish"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={async (e) => {
-                          if (!e.target.files?.[0]) return;
-                          setUploadingEditorial("short1");
-                          const url = await uploadFile(e.target.files[0]);
-                          if (url) setEditorialShort1(url);
-                          setUploadingEditorial(null);
-                        }}
-                        style={{ display: "none" }}
-                      />
-                    </label>
-                  </div>
-
-                  {/* Short 2 */}
-                  <div style={{ border: "1px solid #eee", padding: "1rem", backgroundColor: "#fafafa" }}>
-                    <span style={{ fontSize: "0.75rem", fontWeight: 700, display: "block", marginBottom: "0.5rem" }}>
-                      3-Qisqa Surat (Short 2)
-                    </span>
-                    <div style={{ width: "100%", height: "130px", position: "relative", marginBottom: "0.75rem", overflow: "hidden" }}>
-                      <Image src={editorialShort2} alt="Editorial Short 2" fill style={{ objectFit: "cover" }} />
-                    </div>
-                    <label className="admin-btn admin-btn--secondary admin-btn--sm" style={{ width: "100%", cursor: "pointer" }}>
-                      {uploadingEditorial === "short2" ? "Yuklanmoqda..." : "📁 Almashtirish"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={async (e) => {
-                          if (!e.target.files?.[0]) return;
-                          setUploadingEditorial("short2");
-                          const url = await uploadFile(e.target.files[0]);
-                          if (url) setEditorialShort2(url);
-                          setUploadingEditorial(null);
-                        }}
-                        style={{ display: "none" }}
-                      />
-                    </label>
-                  </div>
                 </div>
               </div>
 
@@ -904,16 +749,6 @@ export default function AdminHomePage() {
                   )}
                 </div>
 
-                <div className="admin-form-group" style={{ marginBottom: "1.5rem" }}>
-                  <label className="admin-form-label">Bo‘lim Sarlavhasi / Prefiksi</label>
-                  <input
-                    type="text"
-                    value={directionsLabel}
-                    onChange={(e) => setDirectionsLabel(e.target.value)}
-                    placeholder="ASOSIY YO‘NALISHLAR /"
-                    className="admin-input"
-                  />
-                </div>
 
                 <form onSubmit={handleSaveDirection}>
                   <div className="admin-form-row">
@@ -1331,16 +1166,6 @@ export default function AdminHomePage() {
                 Footer Bo‘limi
               </h2>
 
-              <div className="admin-form-group">
-                <label className="admin-form-label">Footer Prefiks / Label</label>
-                <input
-                  type="text"
-                  value={footerLabel}
-                  onChange={(e) => setFooterLabel(e.target.value)}
-                  placeholder="Xullas /"
-                  className="admin-input"
-                />
-              </div>
 
               <div className="admin-form-group">
                 <label className="admin-form-label">Footer Xulosa Matni</label>

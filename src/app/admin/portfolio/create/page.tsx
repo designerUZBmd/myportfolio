@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import GalleryManager, { GalleryItem } from "@/components/admin/GalleryManager";
+import { withPhoneCover } from "@/data/covers";
 import MediaInputWithPicker from "@/components/admin/MediaInputWithPicker";
 
 type Category = {
@@ -31,6 +32,7 @@ export default function CreatePortfolioPage() {
   const [slug, setSlug] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [coverUrl, setCoverUrl] = useState("");
+  const [phoneCover, setPhoneCover] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [description, setDescription] = useState("");
   const [year, setYear] = useState<number>(new Date().getFullYear());
@@ -153,14 +155,10 @@ export default function CreatePortfolioPage() {
     setLoading(true);
 
     try {
-      const selectedCat = categories.find((c) => c.id === categoryId);
-      const livePath = `/portfolio/${selectedCat?.slug || "general"}/${slug.trim()}`;
-
       const res = await fetch("/api/admin/portfolio", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          livePath,
           title: title.trim(),
           slug: slug.trim(),
           category_id: categoryId,
@@ -169,7 +167,7 @@ export default function CreatePortfolioPage() {
           excerpt: excerpt.trim(),
           description: description.trim(),
           year: Number(year),
-          gallery,
+          gallery: withPhoneCover(gallery, phoneCover),
           sections: sections.filter((s) => s.title.trim() || s.content.trim()),
           is_featured: isFeatured,
           is_published: isPublished,
@@ -315,6 +313,15 @@ export default function CreatePortfolioPage() {
             mediaType="image"
             placeholder="https://res.cloudinary.com/..."
             helperText="Cloudinary kutubxonasidan mavjud rasmni tanlang yoki kompyuterdan yangisini yuklang"
+          />
+
+          <MediaInputWithPicker
+            label="Telefon uchun muqova (tik, 9:16)"
+            value={phoneCover}
+            onChange={setPhoneCover}
+            mediaType="image"
+            placeholder="https://res.cloudinary.com/..."
+            helperText="Telefonda shu rasm chiqadi. Bo‘sh qolsa, asosiy muqova ishlatiladi"
           />
         </div>
 

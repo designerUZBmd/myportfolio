@@ -1,5 +1,6 @@
 import AboutClient from "./AboutClient";
 import { supabase } from "@/lib/supabase";
+import { getProfile } from "@/lib/siteContent";
 import fallback from "@/data/siteFallback.json";
 import type { AboutSettings } from "@/types/database";
 
@@ -50,6 +51,6 @@ const getCachedAboutSettings = unstable_cache(
 );
 
 export default async function AboutPage() {
-  const settings = await getCachedAboutSettings();
-  return <AboutClient settings={settings} />;
+  const [settings, { portrait, statement }] = await Promise.all([getCachedAboutSettings(), getProfile()]);
+  return <AboutClient settings={settings} portrait={portrait} statement={statement} />;
 }

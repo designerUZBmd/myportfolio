@@ -10,6 +10,9 @@ export interface Category {
 export interface GalleryMedia {
   type: "image" | "video";
   url: string;
+  alt?: string;
+  /** Sahifada ko'rsatilmaydi: muqovaning telefon uchun tik kadri */
+  role?: "phone-cover";
 }
 
 export interface CaseSection {

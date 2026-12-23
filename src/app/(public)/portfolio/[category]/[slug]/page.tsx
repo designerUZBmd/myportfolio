@@ -1,6 +1,7 @@
 import CaseClient from "./CaseClient";
 import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { getContacts } from "@/lib/siteContent";
 import fallback from "@/data/siteFallback.json";
 import type { PortfolioCase } from "@/types/database";
 
@@ -31,7 +32,7 @@ async function getCase(slug: string): Promise<PortfolioCase | null> {
 async function getNextCase(currentSlug: string) {
   const { data: rows, error } = await supabase
     .from("portfolio_cases")
-    .select(`id, slug, title, cover_url, categories ( title, slug )`)
+    .select(`id, slug, title, cover_url, gallery, categories ( title, slug )`)
     .eq("is_published", true)
     .order("created_at", { ascending: false });
   const data = error ? SPARE : rows;
@@ -81,7 +82,7 @@ export default async function Page({ params }: Props) {
 
   if (!item) notFound();
 
-  const nextCase = await getNextCase(slug);
+  const [nextCase, contacts] = await Promise.all([getNextCase(slug), getContacts()]);
 
-  return <CaseClient key={slug} item={item} nextCase={nextCase} />;
+  return <CaseClient key={slug} item={item} nextCase={nextCase} contacts={contacts} />;
 }

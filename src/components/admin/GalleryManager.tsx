@@ -3,11 +3,9 @@ import React, { useRef, useState } from "react";
 import CloudinaryMediaModal, {
   SelectedMediaItem,
 } from "@/components/admin/CloudinaryMediaModal";
+import type { GalleryMedia } from "@/types/database";
 
-export type GalleryItem = {
-  type: "image" | "video";
-  url: string;
-};
+export type GalleryItem = GalleryMedia;
 
 interface GalleryManagerProps {
   items: GalleryItem[];

@@ -2,18 +2,16 @@ import type { Cover } from "@/data/covers";
 import { sizedImage, sizedSrcSet } from "@/lib/imageUrl";
 import LoopVideo from "./LoopVideo";
 
-/** Loyiha muqovasi: 3D render bo'lsa o'sha, bo'lmasa admin paneldagi rasm yoki video */
+/** Loyiha muqovasi: rasm yoki video, telefonda tik kadri bilan */
 export default function CoverMedia({
   cover,
-  url,
   type = "image",
   alt = "",
   frame = "wide",
   sizes = "100vw",
   eager = false,
 }: {
-  cover?: Cover;
-  url: string;
+  cover: Cover;
   type?: "image" | "video";
   alt?: string;
   /** Kompyuterdagi kadr. Telefonda doim tik kadr olinadi */
@@ -21,25 +19,25 @@ export default function CoverMedia({
   sizes?: string;
   eager?: boolean;
 }) {
-  if (!cover && type === "video") return <LoopVideo src={url} />;
-  const loading = eager ? "eager" : "lazy";
-  if (!cover) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
+  if (type === "video" && !cover.designed) return <LoopVideo src={cover.wide} />;
+  const url = (frame === "tall" && cover.tall) || cover.wide;
+  return (
+    <picture>
+      {cover.tall && (
+        <source
+          media="(max-width: 992px)"
+          srcSet={sizedSrcSet(cover.tall, [800, 1200]) ?? cover.tall}
+          sizes="100vw"
+        />
+      )}
       <img
         src={sizedImage(url, 1600)}
         srcSet={sizedSrcSet(url, [800, 1600, 2400])}
         sizes={sizes}
         alt={alt}
-        loading={loading}
+        loading={eager ? "eager" : "lazy"}
         decoding="async"
       />
-    );
-  }
-  return (
-    <picture>
-      <source media="(max-width: 992px)" srcSet={cover.tall} />
-      <img src={cover[frame]} alt={alt} loading={loading} decoding="async" />
     </picture>
   );
 }

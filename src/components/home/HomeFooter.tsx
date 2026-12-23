@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import saved from "@/data/contacts.json";
+import type { Contacts } from "@/lib/siteContent";
 import { WORDMARK } from "./wordmark";
 
 /** Yozuvdagi uchta "O" kursorni kuzatadi, vaqti-vaqti bilan ko'z yumadi */
@@ -50,15 +50,12 @@ function useEyes(ref: React.RefObject<SVGSVGElement | null>) {
   }, [ref]);
 }
 
-type Contacts = typeof saved;
-
 export default function HomeFooter({
   statement,
-  contacts = saved,
+  contacts,
 }: {
   statement: string;
-  /** Admin paneldagi qiymatlar, berilmasa saqlangan nusxa */
-  contacts?: Contacts;
+  contacts: Contacts;
 }) {
   const mark = useRef<SVGSVGElement>(null);
   useEyes(mark);

@@ -8,14 +8,15 @@ import CaseOpening from "@/components/ov/CaseOpening";
 import NextCase from "@/components/ov/NextCase";
 import CoverMedia from "@/components/ov/CoverMedia";
 import LoopVideo from "@/components/ov/LoopVideo";
-import { shotsOf } from "@/data/caseShots";
-import { coverOf } from "@/data/covers";
+import { screensOf } from "@/data/caseShots";
+import { coverOf, phoneCoverOf } from "@/data/covers";
+import type { Contacts } from "@/lib/siteContent";
 import { sizedImage, sizedSrcSet } from "@/lib/imageUrl";
 import "./CaseClient.css";
 
 type CategoryRef = { title: string; slug: string };
 
-export type NextCaseItem = Pick<PortfolioCase, "slug" | "title" | "cover_url"> & {
+export type NextCaseItem = Pick<PortfolioCase, "slug" | "title" | "cover_url" | "gallery"> & {
   categories?: CategoryRef | CategoryRef[] | null;
 };
 
@@ -25,24 +26,24 @@ const categoryOf = ({ categories }: Pick<NextCaseItem, "categories">) =>
 export default function CaseClient({
   item,
   nextCase,
+  contacts,
 }: {
   item: PortfolioCase;
   nextCase?: NextCaseItem | null;
+  contacts: Contacts;
 }) {
   useNavTheme({ inner: true });
   const { handleNavigation } = useNavigation();
-  const cover = coverOf({ href: item.slug });
+  const cover = coverOf(item.slug, item.cover_url, phoneCoverOf(item.gallery));
   const category = categoryOf(item);
   const sections = (item.sections ?? []).filter((section) => section.content?.trim());
-  const shots = shotsOf(item.slug);
-  const gallery = item.gallery ?? [];
+  const screens = screensOf(item.slug, item.gallery);
 
   return (
     <main className="ov case">
       <CaseOpening title={item.title} cover={cover}>
         <CoverMedia
           cover={cover}
-          url={item.cover_url}
           type={item.cover_type}
           alt={`${item.title} muqovasi`}
           eager
@@ -65,6 +66,11 @@ export default function CaseClient({
           )}
         </dl>
         {item.excerpt && <p className="case__excerpt">{item.excerpt}</p>}
+        {item.description?.trim() && item.description !== item.excerpt && (
+          <div className="case__section">
+            <p>{item.description}</p>
+          </div>
+        )}
         {sections.map((section, i) => (
           <div key={i} className="case__section">
             {section.title !== item.excerpt && <h2>{section.title}</h2>}
@@ -73,23 +79,9 @@ export default function CaseClient({
         ))}
       </section>
 
-      {shots.length + gallery.length > 0 && (
+      {screens.length > 0 && (
         <section className="case__gallery" data-nav-theme="light" aria-label="Loyiha ekranlari">
-          {shots.map((shot) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={shot.src}
-              src={shot.src}
-              srcSet={shot.srcSet}
-              sizes="100vw"
-              width={2240}
-              height={1400}
-              alt={shot.alt}
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-          {gallery.map((media, i) =>
+          {screens.map((media, i) =>
             media.type === "video" ? (
               <LoopVideo key={i} src={media.url} />
             ) : (
@@ -99,7 +91,7 @@ export default function CaseClient({
                 src={sizedImage(media.url, 1920)}
                 srcSet={sizedSrcSet(media.url, [900, 1920, 2880])}
                 sizes="100vw"
-                alt={`${item.title}, ${i + 1}-ekran`}
+                alt={media.alt || `${item.title}, ${i + 1}-ekran`}
                 loading="lazy"
                 decoding="async"
               />
@@ -112,7 +104,7 @@ export default function CaseClient({
         <NextCase
           title={nextCase.title}
           href={`/portfolio/${categoryOf(nextCase)?.slug ?? "design"}/${nextCase.slug}`}
-          url={nextCase.cover_url}
+          cover={coverOf(nextCase.slug, nextCase.cover_url, phoneCoverOf(nextCase.gallery))}
         />
       )}
       <nav className="cells cells--stack case__end" data-nav-hide="" data-nav-theme="dark" aria-label="Sahifa oxiri">
@@ -122,7 +114,7 @@ export default function CaseClient({
         <Link href="/contact" onClick={handleNavigation("/contact")}>
           Gaplashamizmi?
         </Link>
-        <a href="https://t.me/obloqulo_v" target="_blank" rel="noopener">
+        <a href={contacts.telegram_url} target="_blank" rel="noopener">
           Telegram
         </a>
       </nav>

@@ -1,6 +1,7 @@
-import PortfolioClient from "./PortfolioClient";
+import PortfolioClient, { type Category, type PortfolioItem } from "./PortfolioClient";
 import { supabase } from "@/lib/supabase";
 import { unstable_cache } from "next/cache";
+import { getContacts } from "@/lib/siteContent";
 import fallback from "@/data/siteFallback.json";
 
 type Props = {
@@ -56,7 +57,7 @@ const getCachedPortfolioData = unstable_cache(
 export const revalidate = 3600;
 
 export default async function PortfolioPage({ searchParams }: Props) {
-  const { category } = await searchParams;
+  const [{ category }, contacts] = await Promise.all([searchParams, getContacts()]);
   let { categories, items } = await getCachedPortfolioData();
 
   // Agar kesh tasodifan bo'sh bo'lib qolgan bo'lsa, zaxira sifatida to'g'ridan-to'g'ri yangi ma'lumotni yuklash
@@ -74,7 +75,7 @@ export default async function PortfolioPage({ searchParams }: Props) {
 
   // Baza ulanmagan (masalan, .env.local'siz lokal ko'rik) holat uchun zaxira nusxa
   if (!items || items.length === 0) {
-    ({ categories, items } = fallback.portfolio);
+    ({ categories, items } = fallback.portfolio as { categories: Category[]; items: PortfolioItem[] });
   }
 
   return (
@@ -82,6 +83,7 @@ export default async function PortfolioPage({ searchParams }: Props) {
       categories={categories}
       items={items}
       activeCategory={category}
+      contacts={contacts}
     />
   );
 }

@@ -4,6 +4,8 @@ export interface HomeProject {
   category: string;
   year: string;
   image: string;
+  /** Telefon uchun tik muqova, admin paneldan */
+  phone?: string;
   href: string;
 }
 

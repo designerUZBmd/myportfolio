@@ -7,7 +7,9 @@ import { useNavTheme } from "@/components/home/useNavTheme";
 import HomeFooter from "@/components/home/HomeFooter";
 import CoverMedia from "@/components/ov/CoverMedia";
 import EyeReveal from "@/components/ov/EyeReveal";
-import { coverOf, toneOf } from "@/data/covers";
+import { coverOf, phoneCoverOf, toneOf } from "@/data/covers";
+import type { GalleryMedia } from "@/types/database";
+import type { Contacts } from "@/lib/siteContent";
 import "./portfolio.css";
 
 export interface Category {
@@ -23,6 +25,7 @@ export interface PortfolioItem {
   year?: number | string | null;
   cover_url?: string | null;
   cover_type?: string | null;
+  gallery?: GalleryMedia[] | null;
   categories?: { title: string; slug: string } | { title: string; slug: string }[] | null;
 }
 
@@ -46,10 +49,12 @@ export default function PortfolioClient({
   categories,
   items,
   activeCategory,
+  contacts,
 }: {
   categories: Category[];
   items: PortfolioItem[];
   activeCategory?: string;
+  contacts: Contacts;
 }) {
   useNavTheme({ inner: true });
   const { handleNavigation } = useNavigation();
@@ -95,7 +100,7 @@ export default function PortfolioClient({
         {shown.map((item, i) => {
           const category = categoryOf(item);
           const href = `/portfolio/${category?.slug ?? "design"}/${item.slug}`;
-          const cover = coverOf({ href });
+          const cover = coverOf(item.slug, item.cover_url, phoneCoverOf(item.gallery));
           return (
             <Link
               key={`${active}-${item.id}`}
@@ -106,7 +111,6 @@ export default function PortfolioClient({
               <EyeReveal className="work__frame" ring={toneOf(cover).background}>
                 <CoverMedia
                   cover={cover}
-                  url={item.cover_url || "/images/process1.jpg"}
                   type={item.cover_type === "video" ? "video" : "image"}
                   frame={spans[i] === "minor" ? "tall" : "wide"}
                   sizes={spans[i] === "full" ? "100vw" : "(max-width: 992px) 100vw, 58vw"}
@@ -126,7 +130,7 @@ export default function PortfolioClient({
         {shown.length === 0 && <p className="works__empty">Bu yo&apos;nalishda hozircha loyiha yo&apos;q.</p>}
       </div>
 
-      <HomeFooter statement="Keyingi loyiha sizniki bo'lishi mumkin. Yozing, gaplashamiz." />
+      <HomeFooter statement="Keyingi loyiha sizniki bo'lishi mumkin. Yozing, gaplashamiz." contacts={contacts} />
     </main>
   );
 }
