@@ -171,7 +171,7 @@ export default function MediaInputWithPicker({
           </div>
 
           <input
-            type="url"
+            type="text"
             placeholder={placeholder}
             value={value}
             onChange={(e) => onChange(e.target.value)}
