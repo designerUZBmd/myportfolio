@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { triggerRevalidate } from "@/lib/revalidate";
 import { PortfolioCase } from "@/types/database";
+import { HOME_LIMIT } from "@/data/homeOrder";
 
 export default function AdminPortfolioPage() {
   const [loading, setLoading] = useState(true);
@@ -77,6 +78,33 @@ export default function AdminPortfolioPage() {
     }
   }
 
+  // Faqat shu belgini o'zgartiradi, loyihaning rasm va matnlariga tegmaydi
+  async function toggleHome(item: PortfolioCase) {
+    const next = !item.is_featured;
+    const onHome = items.filter((i) => i.is_featured && i.is_published).length;
+    if (next && !item.is_published) {
+      alert("Bu loyiha qoralama. Avval uni saytda e‘lon qiling.");
+      return;
+    }
+    if (next && onHome >= HOME_LIMIT) {
+      alert(`Bosh sahifaga ${HOME_LIMIT} ta loyiha sig‘adi. Avval bittasidan belgini oling.`);
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from("portfolio_cases")
+      .update({ is_featured: next })
+      .eq("id", item.id)
+      .select("id");
+
+    if (error || !data?.length) {
+      alert("Saqlanmadi: " + (error?.message || "ruxsat yo‘q, qaytadan kiring"));
+      return;
+    }
+    setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, is_featured: next } : i)));
+    triggerRevalidate();
+  }
+
   const filteredItems = items.filter((item) => {
     return (
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -121,7 +149,7 @@ export default function AdminPortfolioPage() {
               <th>Kategoriya</th>
               <th>Yili</th>
               <th>Status</th>
-              <th>Asosiy</th>
+              <th>Bosh sahifada</th>
               <th style={{ textAlign: "right" }}>Amallar</th>
             </tr>
           </thead>
@@ -176,11 +204,17 @@ export default function AdminPortfolioPage() {
                     </button>
                   </td>
                   <td>
-                    {item.is_featured ? (
-                      <span className="admin-badge">Asosiy</span>
-                    ) : (
-                      <span style={{ color: "var(--adm-text-muted)" }}>—</span>
-                    )}
+                    <button
+                      onClick={() => toggleHome(item)}
+                      aria-pressed={Boolean(item.is_featured)}
+                      style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
+                    >
+                      {item.is_featured ? (
+                        <span className="admin-badge admin-badge--success">Ko‘rinadi</span>
+                      ) : (
+                        <span className="admin-badge admin-badge--muted">Yo‘q</span>
+                      )}
+                    </button>
                   </td>
                   <td style={{ textAlign: "right" }}>
                     <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>

@@ -60,7 +60,7 @@ const getCachedHomeData = unstable_cache(
       }));
 
       const cases = portfolioRes.data || [];
-      const chosen = homeSlugs(cases.map((item) => item.slug)).flatMap(
+      const chosen = homeSlugs(cases).flatMap(
         (slug) => cases.find((item) => item.slug === slug) ?? []
       );
       const projects: HomeProject[] = chosen.map(

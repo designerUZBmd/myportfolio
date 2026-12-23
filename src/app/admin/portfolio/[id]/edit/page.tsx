@@ -448,7 +448,7 @@ export default function EditPortfolioPage() {
                 checked={isFeatured}
                 onChange={(e) => setIsFeatured(e.target.checked)}
               />
-              <span>Asosiy Loyiha (Featured)</span>
+              <span>Bosh sahifada ko‘rsatish</span>
             </label>
           </div>
         </div>
