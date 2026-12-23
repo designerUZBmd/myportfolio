@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import saved from "@/data/contacts.json";
 import { WORDMARK } from "./wordmark";
 
 /** Yozuvdagi uchta "O" kursorni kuzatadi, vaqti-vaqti bilan ko'z yumadi */
@@ -49,7 +50,16 @@ function useEyes(ref: React.RefObject<SVGSVGElement | null>) {
   }, [ref]);
 }
 
-export default function HomeFooter({ statement }: { statement: string }) {
+type Contacts = typeof saved;
+
+export default function HomeFooter({
+  statement,
+  contacts = saved,
+}: {
+  statement: string;
+  /** Admin paneldagi qiymatlar, berilmasa saqlangan nusxa */
+  contacts?: Contacts;
+}) {
   const mark = useRef<SVGSVGElement>(null);
   useEyes(mark);
 
@@ -58,8 +68,8 @@ export default function HomeFooter({ statement }: { statement: string }) {
       <div className="outro__top">
         <p className="outro__text">{statement}</p>
         <div className="outro__links">
-          <a href="mailto:muhammad1obloqulov@gmail.com">muhammad1obloqulov@gmail.com</a>
-          <a href="/resume/Obloqulov%20Muhammad.pdf" target="_blank" rel="noopener">Rezyume (PDF)</a>
+          <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          <a href={contacts.resume_url} target="_blank" rel="noopener">Rezyume (PDF)</a>
         </div>
       </div>
       <svg ref={mark} className="outro__mark" viewBox="0 0 106 20" role="img" aria-label="obloqulov">
@@ -76,9 +86,9 @@ export default function HomeFooter({ statement }: { statement: string }) {
           </g>
         ))}
       </svg>
-      <a className="outro__bar" href="https://t.me/obloqulo_v" target="_blank" rel="noopener">
+      <a className="outro__bar" href={contacts.telegram_url} target="_blank" rel="noopener">
         <span>Telegramda yozish</span>
-        <span>@obloqulo_v</span>
+        <span>{contacts.telegram_handle}</span>
       </a>
     </footer>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import type { AboutSection } from "@/types/database";
 import Lens from "@/components/home/Lens";
 import { useScene, SceneFrame } from "@/components/home/useScene";
@@ -35,16 +35,33 @@ function wordsOf(raw: string): TextToken[] {
   );
 }
 
+/** Bazadagi rasm o'chirilgan bo'lsa, matn orasida singan belgi qolmasin */
+function dropBroken(img: HTMLImageElement) {
+  const lens = img.closest<HTMLElement>(".chapter__lens");
+  if (lens) lens.hidden = true;
+}
+
 export type ChapterTone = "paper" | "cobalt" | "flame" | "ink" | "sky";
 
 export default function AboutChapter({ section, tone }: { section: AboutSection; tone: ChapterTone }) {
   const root = useRef<HTMLElement>(null);
   useScene(root, draw);
+  // Rasm xatosi React ulanishidan oldin yuz bergan bo'lishi ham mumkin
+  useEffect(() => {
+    root.current!.querySelectorAll("img").forEach((img) => {
+      if (img.complete && img.currentSrc && img.naturalWidth === 0) dropBroken(img);
+    });
+  }, []);
   const cards = section.floating_cards.filter((card) => card.image_url).slice(0, 3);
   const dark = tone === "cobalt" || tone === "ink";
 
   return (
-    <section ref={root} className={`chapter chapter--${tone}`} data-nav-theme={dark ? "dark" : "light"}>
+    <section
+      ref={root}
+      className={`chapter chapter--${tone}`}
+      data-nav-theme={dark ? "dark" : "light"}
+      onErrorCapture={(e) => e.target instanceof HTMLImageElement && dropBroken(e.target)}
+    >
       <p className="chapter__text">
         {wordsOf(section.text).map((word, i) => (
           <Fragment key={i}>

@@ -1070,5 +1070,170 @@
     }
    ]
   }
- ]
+ ],
+ "about": {
+  "id": "default",
+  "sections": [
+   {
+    "id": 0,
+    "text": "Salom. Men **Muhammad Obloqulov**.  [img: https://res.cloudinary.com/du4c1llzs/image/upload/v1788935758/frudpaskn9b9oq3u9mx9.jpg]  Dizaynga qiziqishim Photoshopdan boshlangan. Keyinchalik to‘y albomlari bilan shug‘ullanib, asta-sekin bu sohaga qiziqib ketdim va uni **kasb sifatida davom ettira boshladim.**",
+    "floating_cards": [
+     {
+      "id": "intro-1",
+      "title": "Portrait / Craft",
+      "number": "01",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788936160/pj328f6umvaq5vhyypb6.jpg"
+     },
+     {
+      "id": "intro-2",
+      "title": "Studio / Process",
+      "number": "02",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788936220/tn6kbi973tg9kp7yg43d.jpg"
+     },
+     {
+      "id": "intro-3",
+      "title": "Concept / 3D",
+      "number": "03",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788936322/z1s0rpktpzdqax5zjgxn.jpg"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "text": "Dastlab **oddiy web-sahifalar bilan ishlardim**.  [img: https://res.cloudinary.com/du4c1llzs/image/upload/v1788937025/jat7wez6rdk2lpuszvdi.jpg] Vaqt o‘tishi bilan web va mobil mahsulotlar,  [img: https://res.cloudinary.com/du4c1llzs/image/upload/v1788937837/az7lwdur3xrdmdwlldx1.png]  bank ilovalari va murakkab ichki tizimlarni loyihalash bilan shug‘ullana boshladim. Turli loyihalarda ishlash orqali dizaynning **faqat ko‘rinishi emas, uning qanday ishlashi** ham muhimligini ko‘proq tushunib bordim.",
+    "floating_cards": [
+     {
+      "id": "bank-1",
+      "title": "Fintech Mobile App",
+      "number": "04",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788937460/ptf7jda6k2rd4760c7c1.jpg"
+     },
+     {
+      "id": "bank-2",
+      "title": "Banking Dashboard",
+      "number": "05",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788938088/j2z4nw4ebsb6ugmwh0gg.jpg"
+     },
+     {
+      "id": "bank-3",
+      "title": "Design System",
+      "number": "06",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788938583/wcpof6ha4qdfzjnbfy8d.jpg"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "text": "Lekin men uchun dizayn **faqat 2D ekranlar bilan cheklanmaydi**.   [img: https://res.cloudinary.com/du4c1llzs/image/upload/v1788948836/pjijehpypv78kbkymo31.jpg]  3D modellashtirish va vizualizatsiya bilan ham shug‘ullanaman. Ayniqsa **murakkab mahsulotlar va web loyihalarida 3D  elementlardan foydalanib**, dizaynni yanada qiziqarli qilishni yoqtiraman.",
+    "floating_cards": [
+     {
+      "id": "3d-1",
+      "title": "3D Spatial Render",
+      "number": "07",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788948752/cvz4wog6blynecprg4fr.jpg"
+     },
+     {
+      "id": "3d-2",
+      "title": "Product Visualization",
+      "number": "08",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788948756/hbev1z2k8wnfddjzeymf.jpg"
+     },
+     {
+      "id": "3d-3",
+      "title": "CGI & Lighting",
+      "number": "09",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788948762/we36cwnfdoddouldiwgl.jpg"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "text": "Vaqt o‘tishi bilan dizaynda **turli yo‘nalishlar**ni sinab ko‘rishga qiziqib bordim. Ba'zan bu yangi vizual uslub, ba'zan **3D yoki motion**, ba'zan esa shunchaki odatdagidan boshqacharoq yechim izlash bo‘ldi. Shu jarayonda turli loyihalar va tanlovlarda ham qatnashib ko‘rdim, jumladan 2022-yilda [badge: ★ Cannes Young Lions '22] da.",
+    "floating_cards": [
+     {
+      "id": "cannes-1",
+      "title": "Cannes Lions Certificate",
+      "number": "10",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788949744/m2b03vsquykofpgzs1ud.jpg"
+     },
+     {
+      "id": "cannes-2",
+      "title": "Award-Winning Case",
+      "number": "11",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788949674/xdpflpo2pmnvpy9hrcbo.webp"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "text": "Fikrimcha,** dizaynda o‘sishning oxiri yo‘q**. Ayniqsa web sohasida dunyoda juda ko‘p qiziq yondashuvlar paydo bo‘lyapti. Ularni kuzatish, o‘rganish va o‘z ishingda qo‘llab ko‘rish esa **dizayner sifatida doim rivojlanishga yordam beradi**.",
+    "floating_cards": [
+     {
+      "id": "craft-1",
+      "title": "Editorial Typography",
+      "number": "12",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788968088/c01qnzkvz3e0bxc0ktny.jpg"
+     },
+     {
+      "id": "craft-2",
+      "title": "Aesthetic Detail",
+      "number": "13",
+      "image_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788968092/jdmjmptohficisnpevrb.png"
+     }
+    ]
+   }
+  ],
+  "career_list": [
+   {
+    "role": "UX/UI Designer",
+    "year": "2025 — 2026",
+    "company": "KDB Bank Uzbekistan"
+   },
+   {
+    "role": "Product & 3D Designer",
+    "year": "2024 — 2025",
+    "company": "Unity ELD / NTP Freight"
+   },
+   {
+    "role": "Graphic, Web & Motion Designer",
+    "year": "2023 — 2024",
+    "company": "BRO-STOREE (MacBro)"
+   },
+   {
+    "role": "Full Stack Designer",
+    "year": "2023",
+    "company": "Toshkent Davlat Iqtisodiyot Universiteti (TSUE)"
+   },
+   {
+    "role": "UX/UI & 3D Designer",
+    "year": "2021 — 2022",
+    "company": "Novas Studio"
+   },
+   {
+    "role": "Brand Designer & Art Director",
+    "year": "2020 — 2021",
+    "company": "605 Creative Agency"
+   },
+   {
+    "role": "UI/UX Web Designer",
+    "year": "2019 — 2020",
+    "company": "KDB Bank Uzbekistan"
+   },
+   {
+    "role": "SMM, UI/UX & Graphic Designer",
+    "year": "2019 — 2020",
+    "company": "Silkroad Express"
+   },
+   {
+    "role": "UI/UX Web Designer",
+    "year": "2018 — 2019",
+    "company": "YUZ1"
+   }
+  ],
+  "resume_url": "/resume/Obloqulov%20Muhammad.pdf",
+  "resume_filename": "Obloqulov_Muhammad_Resume.pdf",
+  "telegram_url": "https://t.me/obloqulo_v",
+  "telegram_handle": "@obloqulo_v",
+  "email": "muhammad1obloqulov@gmail.com"
+ }
 }

@@ -1,709 +1,257 @@
-/* ==========================================================================
-   ABOUT PAGE — CINEMATIC FILM CREDITS (PURE OPACITY CHAR SCRUB)
-   Ultra-smooth, slower scroll with generous reading time for every sentence
-   ========================================================================== */
-
-.story-page {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #f5fcff;
-  color: #000000;
+/* --- 1. Ism va portret ------------------------------------------------------------ */
+.about__hero {
   position: relative;
-  overflow-x: hidden;
-  font-family: var(--font-body), "HelveticaNeue", -apple-system, sans-serif;
+  height: 100svh;
+  overflow: clip;
+  background: var(--sky);
 }
 
-/* --------------------------------------------------------------------------
-   1. CINEMATIC CREDITS STAGE
-   -------------------------------------------------------------------------- */
-.credits-stage {
-  width: 100%;
-  height: 100dvh;
-  height: 100vh;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #96dfff 0%, #c4eeff 40%, #f5fcff 100%);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  box-sizing: border-box;
-}
-
-.credits-viewport {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 var(--page-gutter);
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-}
-
-/* Continuous text stream rolling upward like movie end credits */
-.credits-stream {
-  width: 100%;
-  max-width: 980px;
-  text-align: center;
-  position: relative;
-  will-change: transform;
-  padding-top: calc(50vh - 80px);
-  padding-bottom: 70vh;
-}
-
-/* --------------------------------------------------------------------------
-   2. TYPOGRAPHY & CHUNKS (ONE UNIFIED STREAM, NATURAL SPACING)
-   -------------------------------------------------------------------------- */
-.credits-chunk {
-  display: block;
-  width: 100%;
-  margin: 0 auto 24vh auto;
-  font-size: clamp(1.8rem, 3.2vw, 3.4rem);
-  line-height: 1.62;
-  letter-spacing: -0.026em;
+.about__hero h1 {
+  position: absolute;
+  left: var(--page-gutter);
+  bottom: calc(var(--page-gutter) * 2 + 58px);
+  margin: 0 0 0 -0.03em;
+  font-size: min(15.2vw, 32svh);
   font-weight: 500;
-  color: #000000;
-  text-align: center;
-  user-select: none;
-  box-sizing: border-box;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
 }
 
-/* Birinchi va ikkinchi gap orasidagi bo'shliqni qisqartirish */
-#chunk-0.credits-chunk {
-  margin-bottom: 12vh;
-}
-
-.credits-chunk:last-child {
-  margin-bottom: 0;
-}
-
-.credits-chunk .word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.credits-space {
-  display: inline;
-}
-
-.credits-chunk .char {
-  display: inline-block;
-  color: #000000;
-}
-
-.credits-chunk .char-bold,
-.credits-chunk .word-bold {
-  font-weight: 700;
-}
-
-/* --------------------------------------------------------------------------
-   3. INLINE MEDIA PILLS (Embedded organically inside sentences)
-   -------------------------------------------------------------------------- */
-.credits-inline-media {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-  height: 1.9em;
-  width: 3.2em;
-  margin: 0 0.45em;
-  border-radius: 0;
-  overflow: hidden;
-  position: relative;
-  box-shadow: none;
-  border: none;
-  background-color: #000000;
-  transform: translateY(-0.1em);
-  cursor: default;
-  will-change: opacity, transform;
-}
-
-.credits-inline-img {
-  object-fit: cover;
-}
-
-/* Cannes Lions Inline Badge */
-.credits-inline-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.25em 0.85em;
-  font-size: 0.54em;
-  font-weight: 700;
-  vertical-align: middle;
-  background-color: #0d0f12;
-  color: #82d9ff;
-  border-radius: 0;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  margin: 0 0.4em;
-  border: 1px solid rgba(130, 217, 255, 0.35);
-  box-shadow: none;
-  transform: translateY(-0.12em);
-  cursor: default;
-  will-change: opacity, transform;
-}
-
-.credits-inline-star {
-  color: #82d9ff;
-  font-size: 1.1em;
-}
-
-/* --------------------------------------------------------------------------
-   3.5 FLOATING PARALLAX MEDIA SLOTS (EDITORIAL FLANKS)
-   -------------------------------------------------------------------------- */
-.credits-chunk {
-  position: relative;
-}
-
-.floating-media-group {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.floating-card {
-  position: absolute;
-  pointer-events: auto;
-  border-radius: 0;
-  overflow: hidden;
-  box-shadow: none;
-  border: none;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.floating-card-inner {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.slot-placeholder-content {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 1rem;
-  box-sizing: border-box;
-  text-align: center;
-  user-select: none;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(240, 248, 255, 0.6) 100%);
-}
-
-.slot-num {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: rgba(0, 0, 0, 0.45);
-  text-transform: uppercase;
-}
-
-.slot-title {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: rgba(0, 0, 0, 0.8);
-}
-
-.floating-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.about__hero h1 > span {
   display: block;
 }
 
-/* Specific Card Layouts & Tilts across Chunks (Desktop) */
-/* Chunk 0 (Intro): 3 cards */
-.slot-0-1 {
-  width: 210px;
-  height: 270px;
-  aspect-ratio: 210 / 270;
-  top: -70px;
-  left: -15vw;
-  transform: rotate(-3deg);
+.about__hero h1 > span > span {
+  display: inline-block;
+  animation: name-rise 1.1s var(--out) 0.1s both;
 }
 
-.slot-0-2 {
-  width: 250px;
-  height: 175px;
-  aspect-ratio: 250 / 175;
-  top: -90px;
-  right: -16vw;
-  transform: rotate(2.5deg);
+.about__hero h1 > span + span > span {
+  animation-delay: 0.2s;
 }
 
-.slot-0-3 {
-  width: 200px;
-  height: 250px;
-  aspect-ratio: 200 / 250;
-  bottom: -80px;
-  right: -13vw;
-  transform: rotate(-2deg);
+@keyframes name-rise {
+  from { transform: translateY(45%); opacity: 0; }
 }
 
-/* Chunk 1 (Bank & Fintech): 3 cards */
-.slot-1-1 {
-  width: 230px;
-  height: 290px;
-  aspect-ratio: 230 / 290;
-  top: -40px;
-  left: -16vw;
-  transform: rotate(2deg);
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
 }
 
-.slot-1-2 {
-  width: 270px;
-  height: 180px;
-  aspect-ratio: 270 / 180;
-  top: 0px;
-  right: -17vw;
-  transform: rotate(-2.5deg);
+.about__portrait.lens {
+  position: absolute;
+  right: calc(var(--page-gutter) * -0.4);
+  top: 7svh;
+  width: min(32vw, 58svh);
+  animation: portrait-open 1.2s var(--out) 0.55s both;
 }
 
-.slot-1-3 {
-  width: 200px;
-  height: 240px;
-  aspect-ratio: 200 / 240;
-  bottom: -70px;
-  left: -13vw;
-  transform: rotate(-1.5deg);
+@keyframes portrait-open {
+  from { --open: 0; }
+  to { --open: 1; }
 }
 
-/* Chunk 2 (3D Modeling): 3 cards */
-.slot-2-1 {
-  width: 260px;
-  height: 200px;
-  aspect-ratio: 260 / 200;
-  top: -50px;
-  left: -17vw;
-  transform: rotate(-3.5deg);
+.about__portrait .lens__shape img {
+  object-position: 50% 28%;
 }
 
-.slot-2-2 {
-  width: 220px;
-  height: 280px;
-  aspect-ratio: 220 / 280;
-  top: -20px;
-  right: -15vw;
-  transform: rotate(3deg);
+/* --- 2. Hikoya: har bob o'z rangida ------------------------------------------------- */
+.chapter {
+  --ring-tone: var(--sky);
+  padding: clamp(6rem, 11vw, 13rem) var(--page-gutter);
 }
 
-.slot-2-3 {
-  width: 240px;
-  height: 170px;
-  aspect-ratio: 240 / 170;
-  bottom: -70px;
-  right: -14vw;
-  transform: rotate(-1deg);
+.chapter--cobalt {
+  --ring-tone: var(--flame);
+  background: var(--cobalt);
+  color: #fff;
 }
 
-/* Chunk 3 (Cannes): 2 cards */
-.slot-3-1 {
-  width: 240px;
-  height: 300px;
-  aspect-ratio: 240 / 300;
-  top: -30px;
-  left: -15vw;
-  transform: rotate(2.5deg);
+.chapter--flame {
+  --ring-tone: var(--ink);
+  background: var(--flame);
 }
 
-.slot-3-2 {
-  width: 260px;
-  height: 190px;
-  aspect-ratio: 260 / 190;
-  top: 10px;
-  right: -16vw;
-  transform: rotate(-2deg);
+.chapter--ink {
+  --ring-tone: var(--cobalt);
+  background: var(--ink);
+  color: #fff;
 }
 
-/* Chunk 4 (Philosophy): 2 cards */
-.slot-4-1 {
-  width: 220px;
-  height: 270px;
-  aspect-ratio: 220 / 270;
-  top: -40px;
-  left: -14vw;
-  transform: rotate(-2.5deg);
+.chapter--sky {
+  --ring-tone: var(--cobalt);
+  background: var(--sky);
 }
 
-.slot-4-2 {
-  width: 250px;
-  height: 180px;
-  aspect-ratio: 250 / 180;
-  top: 0px;
-  right: -15vw;
-  transform: rotate(2deg);
+.chapter__text {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.5vw, 7.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
 }
 
-@media (max-width: 1024px) {
-  .slot-0-1, .slot-1-1, .slot-2-1, .slot-3-1, .slot-4-1 {
-    left: -8vw;
-  }
-  .slot-0-2, .slot-1-2, .slot-2-2, .slot-3-2, .slot-4-2 {
-    right: -8vw;
-  }
-
-  /* Tablet: Har bir slotning asl desktop nisbatini saqlagan holda proporsional o'lchamlar */
-  .slot-0-1 { width: 170px; height: 219px; }
-  .slot-1-1 { width: 170px; height: 214px; }
-  .slot-2-2 { width: 170px; height: 216px; }
-  .slot-3-1 { width: 170px; height: 213px; }
-  .slot-4-1 { width: 170px; height: 209px; }
-
-  .slot-0-2 { width: 190px; height: 133px; }
-  .slot-1-2 { width: 190px; height: 127px; }
-  .slot-2-1 { width: 190px; height: 146px; }
-  .slot-3-2 { width: 190px; height: 139px; }
-  .slot-4-2 { width: 190px; height: 137px; }
-
-  .slot-0-3, .slot-1-3, .slot-2-3 {
-    display: none;
-  }
+.chapter__text [data-word] {
+  opacity: calc(0.16 + var(--lit, 0) * 0.84);
 }
 
-@media (max-width: 768px) {
-  .credits-inline-media {
-    height: 1.9em;
-    width: 3.2em;
-    aspect-ratio: 3.2 / 1.9;
-    margin: 0 0.35em;
-  }
-
-  .credits-chunk {
-    margin-bottom: 26vh;
-  }
-
-  #chunk-0.credits-chunk {
-    margin-bottom: 18vh;
-  }
-
-  .floating-card {
-    pointer-events: none;
-    box-shadow: none;
-    border: none;
-    background: rgba(255, 255, 255, 0.88);
-  }
-
-  /* Chunk 0 (Intro): 2 kartasi matndan batamom TEPADA (above) */
-  .slot-0-1 {
-    width: 115px;
-    height: 148px;
-    aspect-ratio: 210 / 270;
-    top: auto;
-    bottom: calc(100% + 20px);
-    left: 8px;
-    right: auto;
-    transform: rotate(-3deg);
-  }
-  .slot-0-2 {
-    width: 150px;
-    height: 105px;
-    aspect-ratio: 250 / 175;
-    top: auto;
-    bottom: calc(100% + 24px);
-    right: 8px;
-    left: auto;
-    transform: rotate(2.5deg);
-  }
-  .slot-0-3 {
-    display: none;
-  }
-
-  /* Chunk 1 (Bank): Slot 1-1 matndan TEPADA, Slot 1-2 matndan PASTDA */
-  .slot-1-1 {
-    width: 118px;
-    height: 149px;
-    aspect-ratio: 230 / 290;
-    top: auto;
-    bottom: calc(100% + 22px);
-    left: 8px;
-    right: auto;
-    transform: rotate(-2.5deg);
-  }
-  .slot-1-2 {
-    width: 150px;
-    height: 100px;
-    aspect-ratio: 270 / 180;
-    top: calc(100% + 22px);
-    bottom: auto;
-    right: 8px;
-    left: auto;
-    transform: rotate(2deg);
-  }
-  .slot-1-3 {
-    display: none;
-  }
-
-  /* Chunk 2 (3D): Slot 2-1 matndan TEPADA, Slot 2-2 matndan PASTDA */
-  .slot-2-1 {
-    width: 146px;
-    height: 112px;
-    aspect-ratio: 260 / 200;
-    top: auto;
-    bottom: calc(100% + 22px);
-    right: 8px;
-    left: auto;
-    transform: rotate(2.5deg);
-  }
-  .slot-2-2 {
-    width: 116px;
-    height: 148px;
-    aspect-ratio: 220 / 280;
-    top: calc(100% + 22px);
-    bottom: auto;
-    left: 8px;
-    right: auto;
-    transform: rotate(-3deg);
-  }
-  .slot-2-3 {
-    display: none;
-  }
-
-  /* Chunk 3 (Cannes): Slot 3-1 matndan TEPADA, Slot 3-2 matndan PASTDA */
-  .slot-3-1 {
-    width: 118px;
-    height: 148px;
-    aspect-ratio: 240 / 300;
-    top: auto;
-    bottom: calc(100% + 22px);
-    left: 8px;
-    right: auto;
-    transform: rotate(-2deg);
-  }
-  .slot-3-2 {
-    width: 148px;
-    height: 108px;
-    aspect-ratio: 260 / 190;
-    top: calc(100% + 22px);
-    bottom: auto;
-    right: 8px;
-    left: auto;
-    transform: rotate(2.5deg);
-  }
-
-  /* Chunk 4 (Philosophy): Slot 4-1 matndan TEPADA, Slot 4-2 matndan PASTDA */
-  .slot-4-1 {
-    width: 118px;
-    height: 145px;
-    aspect-ratio: 220 / 270;
-    top: auto;
-    bottom: calc(100% + 22px);
-    right: 8px;
-    left: auto;
-    transform: rotate(2deg);
-  }
-  .slot-4-2 {
-    width: 148px;
-    height: 107px;
-    aspect-ratio: 250 / 180;
-    top: calc(100% + 22px);
-    bottom: auto;
-    left: 8px;
-    right: auto;
-    transform: rotate(-2.5deg);
-  }
+.chapter__text .chapter__lens {
+  display: inline-block;
+  width: 1.15em;
+  margin-inline: 0.02em 0.1em;
+  vertical-align: -0.24em;
+  opacity: 1;
 }
 
-/* --------------------------------------------------------------------------
-   4. MINIMAL CAREER LIST (TIMELINE SECTION)
-   Bottom padding accommodates fixed navbar bottom on mobile and desktop
-   -------------------------------------------------------------------------- */
-.story-bottom-section {
-  width: 100%;
-  background-color: #f5fcff;
-  padding: clamp(5rem, 8vw, 9rem) var(--page-gutter) calc(clamp(6rem, 10vw, 8rem) + var(--navbar-height, 4.5rem) + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box;
+.chapter__text .chapter__lens[hidden] {
+  display: none;
 }
 
-.story-timeline-container {
-  max-width: 980px;
-  margin: 0 auto;
+.chapter__lens .lens {
+  --open: var(--lit, 0);
 }
 
-.story-timeline-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 2rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(0, 0, 0, 0.4);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  padding-bottom: 1rem;
+.chapter__badge {
+  display: inline-block;
+  padding: 0.04em 0.2em 0.08em;
+  background: var(--flame);
+  color: var(--ink);
 }
 
-.story-timeline-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.story-timeline-row {
+.chapter__images {
   display: grid;
-  grid-template-columns: 180px 1fr 1fr;
+  gap: var(--page-gutter);
+  align-items: end;
+  margin-top: clamp(3rem, 6vw, 7rem);
+}
+
+.chapter__images--3 {
+  grid-template-columns: 5fr 4fr 3fr;
+}
+
+.chapter__images--2 {
+  grid-template-columns: 7fr 5fr;
+}
+
+.chapter__image {
+  aspect-ratio: 4 / 5;
+}
+
+.chapter__images--2 .chapter__image {
+  aspect-ratio: auto;
+  height: 44vw;
+}
+
+.chapter__images--1 .chapter__image {
+  aspect-ratio: 16 / 9;
+}
+
+/* --- 3. Ish joylari ----------------------------------------------------------------- */
+.career {
+  padding: clamp(6rem, 11vw, 13rem) var(--page-gutter) clamp(6rem, 9vw, 11rem);
+}
+
+.career h2 {
+  margin: 0 0 clamp(2.5rem, 5vw, 6rem) -0.02em;
+  font-size: clamp(3rem, 9.4vw, 12rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+}
+
+.career ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career li {
+  display: grid;
+  grid-template-columns: 7fr 3.4fr 1.6fr;
+  gap: var(--page-gutter);
   align-items: baseline;
-  gap: 1.5rem;
-  padding: 1.4rem 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
-  transition: background-color 0.2s ease, padding 0.2s ease;
+  padding: clamp(0.9rem, 1.4vw, 1.8rem) 0;
+  border-top: 2px solid var(--ink);
+  font-size: clamp(1rem, 1.35vw, 1.6rem);
+  font-weight: 500;
+  transition: background-color 0.35s ease, padding 0.6s var(--out);
 }
 
-.story-timeline-row:hover {
-  background-color: rgba(150, 223, 255, 0.12);
-  padding-left: 0.8rem;
-  padding-right: 0.8rem;
-  border-radius: 6px;
-}
-
-.story-timeline-year {
-  font-size: 0.92rem;
-  color: rgba(0, 0, 0, 0.45);
-  font-family: var(--font-mono, monospace);
-  letter-spacing: -0.01em;
-}
-
-.story-timeline-company {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #000000;
-  letter-spacing: -0.015em;
-}
-
-.story-timeline-role {
-  font-size: 1.05rem;
-  color: rgba(0, 0, 0, 0.65);
+.career li > :last-child {
   text-align: right;
-  letter-spacing: -0.01em;
 }
 
-/* --------------------------------------------------------------------------
-   5. ACTIONS (CV DOWNLOAD & CONTACT)
-   -------------------------------------------------------------------------- */
-.story-footer-actions {
-  margin-top: 4.5rem;
+.career__company {
+  font-size: clamp(1.7rem, 3.7vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.career__resume {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.story-cv-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  background-color: #000000;
-  color: #ffffff;
-  padding: 0.95rem 1.8rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-}
-
-.story-cv-btn:hover {
-  background-color: #1a1a1a;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-}
-
-.story-cv-btn svg {
-  transition: transform 0.2s ease;
-}
-
-.story-cv-btn:hover svg {
-  transform: translateY(2px);
-}
-
-.story-footer-links {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.story-footer-link {
-  font-size: 0.92rem;
-  color: rgba(0, 0, 0, 0.5);
-  text-decoration: none;
+  height: clamp(4.4rem, 7.4vw, 9rem);
+  padding-inline: clamp(1.1rem, 2.4vw, 3rem);
+  background: var(--flame);
+  color: var(--ink);
+  font-size: clamp(1.25rem, 3vw, 3.6rem);
   font-weight: 500;
-  transition: color 0.2s ease;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-.story-footer-link:hover {
-  color: #000000;
+.career__resume:hover {
+  background: var(--cobalt);
+  color: #fff;
 }
 
-/* --------------------------------------------------------------------------
-   6. RESPONSIVE BREAKPOINTS
-   -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .credits-chunk {
-    font-size: clamp(1.5rem, 5vw, 2.3rem);
-    margin-bottom: 20vh;
-  }
-  
-  #chunk-0.credits-chunk {
-    margin-bottom: 10vh;
-  }
-  
-  .story-timeline-row {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    padding: 1.2rem 0;
-  }
-  
-  .story-timeline-role {
-    text-align: left;
-    color: rgba(0, 0, 0, 0.55);
+@media (hover: hover) {
+  .career li:hover {
+    background: var(--sky);
+    padding-inline: clamp(1rem, 1.6vw, 2rem);
   }
 }
 
-@media (max-width: 600px) {
-  .credits-stream {
-    padding-top: calc(50vh - 60px);
-    padding-bottom: 55vh;
+@media (max-width: 992px) {
+  .about__hero h1 {
+    bottom: calc(var(--page-gutter) * 2 + 76px);
+    font-size: calc((100vw - 2 * var(--page-gutter)) * 0.199);
   }
 
-  .credits-chunk {
-    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
-    line-height: 1.55;
-    margin-bottom: 16vh;
+  .about__portrait.lens {
+    top: 13svh;
+    right: 4vw;
+    width: min(86vw, 52svh);
   }
 
-  #chunk-0.credits-chunk {
-    margin-bottom: 8vh;
+  .chapter__text {
+    font-size: clamp(2.1rem, 9vw, 5rem);
   }
 
-  .story-footer-actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.5rem;
+  .chapter__images--3,
+  .chapter__images--2 {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .story-cv-btn {
-    width: 100%;
-    justify-content: center;
+  .chapter__images--3 > :first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 1;
   }
 
-  .story-footer-links {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+  .chapter__images--2 .chapter__image {
+    height: 60vw;
+  }
+
+  .career li {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.4rem;
+  }
+
+  .career__company {
+    grid-column: 1 / -1;
   }
 }
