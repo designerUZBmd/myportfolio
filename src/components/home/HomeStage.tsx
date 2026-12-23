@@ -43,9 +43,8 @@ interface Layout {
   split: boolean;
 }
 
-/** O'ng ustunning eng kichik eni va logotipgacha masofa */
-const ASIDE = 270;
-const ASIDE_GAP = 32;
+/** O'ng ustunning eng kichik eni; logotipgacha masofa sahifa chetidagi bilan teng */
+const ASIDE = 290;
 
 /**
  * Harflar logotipdagi oralig'ida turadi, pastki panel esa aynan logotip enida.
@@ -71,7 +70,7 @@ function computeLayout(width: number, height: number, visible: number, bioBottom
     // Bir oz yetmasa V o'ng chetga suriladi, ko'proq bo'lsa o'ng ustun ochiladi
     split = !mobile && inner - scale * MARK.width > 90;
     if (split) {
-      scale = Math.min((inner - ASIDE - ASIDE_GAP) / MARK.width, (baseline - gutter - 52) / MARK.letterHeight);
+      scale = Math.min((inner - Math.max(ASIDE, width * 0.155) - gutter) / MARK.width, (baseline - gutter - 52) / MARK.letterHeight);
     }
   }
 
@@ -156,7 +155,9 @@ export default function HomeStage({
       root.toggleAttribute("data-split", layout.split);
       const mark = MARK.width * layout.scale;
       html.style.setProperty("--mark-width", `${layout.split ? mark : width - layout.gutter * 2}px`);
-      root.style.setProperty("--mark-top", `${layout.baseline - MARK.letterHeight * layout.scale}px`);
+      html.toggleAttribute("data-split", layout.split);
+      html.style.setProperty("--aside-left", `${layout.gutter * 2 + mark}px`);
+      root.style.setProperty("--mark-top", `${layout.v[1]}px`);
       renderer?.resize(width, height, Math.min(window.devicePixelRatio || 1, width > 992 ? 1.75 : 2));
     };
     measure();
@@ -370,7 +371,9 @@ export default function HomeStage({
       window.removeEventListener("resize", measure);
       surface.removeEventListener("click", onClick);
       html.removeAttribute("data-nav-compact");
+      html.removeAttribute("data-split");
       html.style.removeProperty("--mark-width");
+      html.style.removeProperty("--aside-left");
       html.dataset.navReady = "";
       renderer?.dispose();
     };

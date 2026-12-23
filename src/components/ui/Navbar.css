@@ -190,6 +190,13 @@ body:has(.stage) .navbar__top {
     text-align: right;
   }
 
+  /* O'ng ustun: yozuv, matn va tugma bitta chap chiziqda */
+  html[data-split] body:has(.stage) .navbar__label--desktop-right {
+    position: absolute;
+    left: var(--aside-left);
+    text-align: left;
+  }
+
   body:has(.stage) .navbar__mobile-labels {
     display: none;
   }
