@@ -1,34 +1,3 @@
-.home {
-  --sky: #82d9ff;
-  --ink: #0b0d12;
-  --paper: #f4f6f5;
-  --cobalt: #1632e8;
-  --flame: #ff4f26;
-  --out: cubic-bezier(0.16, 1, 0.3, 1);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: HelveticaNeue, "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -0.02em;
-}
-
-.home ::selection {
-  background: var(--cobalt);
-  color: #fff;
-}
-
-.home :focus-visible {
-  outline: 3px solid var(--cobalt);
-  outline-offset: 4px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 /* --- 1. Sahna: logotip, keyin loyihalar ----------------------------------- */
 .stage {
   position: relative;
@@ -258,36 +227,6 @@
 
 .stage__index button[data-on] {
   box-shadow: inset 0 -3px 0 #fff;
-}
-
-/* --- Linza: logotipdagi qiya ellips ---------------------------------------- */
-.lens {
-  --open: 1;
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-}
-
-.lens__shape {
-  position: absolute;
-  /* Yarim o'qlar 138.6 / 82.4, burilgan holda 228 birlikli kvadratga sig'adi */
-  width: 121.6%;
-  height: calc(72.3% * var(--open));
-  left: 50%;
-  top: 50%;
-  border-radius: 50%;
-  overflow: hidden;
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.lens__shape img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 84%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* --- 2. Yondashuv ---------------------------------------------------------- */
@@ -582,86 +521,6 @@
   color: var(--sky);
 }
 
-/* --- 6. Yakun: yozuv yana chiziq ustida turadi --------------------------------- */
-.outro {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding: calc(var(--page-gutter) * 2 + 3rem) var(--page-gutter) var(--page-gutter);
-  background: var(--sky);
-  overflow: hidden;
-}
-
-.outro__top {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 2rem var(--page-gutter);
-  margin-bottom: auto;
-  padding-bottom: 3rem;
-}
-
-.outro__text {
-  max-width: 24em;
-  font-size: clamp(1.4rem, 2.5vw, 3rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-}
-
-.outro__links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  font-size: clamp(1rem, 1.25vw, 1.45rem);
-  font-weight: 500;
-}
-
-.outro__links a {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
-  transition: background-size 0.5s var(--out);
-}
-
-.outro__links a:hover {
-  background-size: 0 2px;
-}
-
-.outro__mark {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  color: #0b0d12;
-  /* "q" dumi pastki chiziqqa ulanadi */
-  margin-bottom: calc((100vw - 2 * var(--page-gutter)) * -0.0302);
-}
-
-.outro__eye {
-  fill: var(--sky);
-}
-
-.outro__bar {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: clamp(4.4rem, 7.4vw, 9rem);
-  padding-inline: clamp(1.1rem, 2.4vw, 3rem);
-  background: #0b0d12;
-  color: #fff;
-  font-size: clamp(1.25rem, 3vw, 3.6rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  transition: background-color 0.4s ease, padding 0.7s var(--out);
-}
-
-.outro__bar:hover {
-  background: var(--cobalt);
-  padding-inline: clamp(1.8rem, 3.8vw, 5rem);
-}
-
 /* --- Telefon va planshet --------------------------------------------------------- */
 @media (max-width: 992px) {
   .stage__bio {
@@ -737,25 +596,5 @@
 
   .brands__label {
     font-size: clamp(2.2rem, 10vw, 4rem);
-  }
-
-  .outro__top {
-    grid-template-columns: 1fr;
-  }
-
-  .outro__links {
-    align-items: flex-start;
-  }
-
-  .outro__bar {
-    height: 5rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home *,
-  .home *::before {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
   }
 }

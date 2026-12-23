@@ -1,0 +1,311 @@
+/* ==========================================================================
+   OV dizayn tizimi: ranglar, linza va sahifa oxiri. Barcha ochiq sahifalar uchun.
+   ========================================================================== */
+:is(.home, .ov) {
+  --sky: #82d9ff;
+  --ink: #0b0d12;
+  --paper: #f4f6f5;
+  --cobalt: #1632e8;
+  --flame: #ff4f26;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: HelveticaNeue, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:is(.home, .ov) ::selection {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+:is(.home, .ov) :focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* --- Linza: logotipdagi qiya ellips ---------------------------------------- */
+.lens {
+  --open: 1;
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+}
+
+.lens__shape {
+  position: absolute;
+  /* Yarim o'qlar 138.6 / 82.4, burilgan holda 228 birlikli kvadratga sig'adi */
+  width: 121.6%;
+  height: calc(72.3% * var(--open));
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.lens__shape img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* --- 6. Yakun: yozuv yana chiziq ustida turadi --------------------------------- */
+.outro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--page-gutter) * 2 + 3rem) var(--page-gutter) var(--page-gutter);
+  background: var(--sky);
+  overflow: hidden;
+}
+
+.outro__top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem var(--page-gutter);
+  margin-bottom: auto;
+  padding-bottom: 3rem;
+}
+
+.outro__text {
+  max-width: 24em;
+  font-size: clamp(1.4rem, 2.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.outro__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-size: clamp(1rem, 1.25vw, 1.45rem);
+  font-weight: 500;
+}
+
+.outro__links a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.5s var(--out);
+}
+
+.outro__links a:hover {
+  background-size: 0 2px;
+}
+
+.outro__mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: #0b0d12;
+  /* "q" dumi pastki chiziqqa ulanadi */
+  margin-bottom: calc((100vw - 2 * var(--page-gutter)) * -0.0302);
+}
+
+.outro__eye {
+  fill: var(--sky);
+}
+
+.outro__bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: clamp(4.4rem, 7.4vw, 9rem);
+  padding-inline: clamp(1.1rem, 2.4vw, 3rem);
+  background: #0b0d12;
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  transition: background-color 0.4s ease, padding 0.7s var(--out);
+}
+
+.outro__bar:hover {
+  background: var(--cobalt);
+  padding-inline: clamp(1.8rem, 3.8vw, 5rem);
+}
+
+@media (max-width: 992px) {
+  .outro__top {
+    grid-template-columns: 1fr;
+  }
+
+  .outro__links {
+    align-items: flex-start;
+  }
+
+  .outro__bar {
+    height: 5rem;
+  }
+}
+
+/* --- Ichki sahifalarning umumiy boshi: ulkan so'z va uning ostidagi panel ------ */
+.masthead {
+  position: relative;
+  padding: calc(var(--page-gutter) * 2 + 2.6rem) var(--page-gutter) 0;
+  background: var(--sky);
+}
+
+.masthead__word {
+  display: block;
+  margin-left: -0.055em;
+  font-size: calc((100vw - 2 * var(--page-gutter)) * var(--fit, 0.23));
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-bottom: var(--tail, 0.04em);
+}
+
+.masthead__word > span {
+  display: inline-block;
+  animation: word-rise 1.1s var(--out) 0.15s both;
+}
+
+@keyframes word-rise {
+  from { transform: translateY(105%); }
+}
+
+.cells {
+  display: flex;
+  min-height: 76px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(1.05rem, 1.5vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  animation: bar-grow 1s var(--out) 0.05s both;
+}
+
+@keyframes bar-grow {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.cells > * {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.6rem clamp(1rem, 1.4vw, 1.7rem);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.22);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cells > :first-child {
+  box-shadow: none;
+}
+
+.cells > *:hover {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.masthead .cells > *:hover {
+  background: #fff;
+}
+
+.cells > [aria-pressed="true"] {
+  background: var(--flame) !important;
+  color: var(--ink);
+}
+
+.cells > a {
+  text-decoration: none;
+}
+
+/* --- Topilmagan sahifa --------------------------------------------------------- */
+.ov.lost {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: calc(var(--page-gutter) * 2 + 2.6rem) var(--page-gutter) calc(var(--page-gutter) * 2 + 58px);
+  background: var(--sky);
+}
+
+.lost h1 {
+  margin: 0;
+  font-size: clamp(4rem, 15vw, 20rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+}
+
+/* --- Ko'z bo'lib ochiladigan rasm --------------------------------------------- */
+.eye-reveal {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--ring, var(--ink));
+}
+
+.eye-reveal__media {
+  position: absolute;
+  inset: 0;
+}
+
+.eye-reveal__media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--drift, 1));
+}
+
+@media (max-width: 992px) {
+  .masthead {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.6rem);
+  }
+
+  .cells {
+    min-height: 60px;
+    font-size: 1rem;
+  }
+
+  .cells--stack {
+    flex-direction: column;
+  }
+
+  .cells--stack > * {
+    flex: none;
+    min-height: 56px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.home, .ov) *,
+  :is(.home, .ov) *::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

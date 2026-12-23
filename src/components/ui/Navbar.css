@@ -172,41 +172,41 @@
 
 
 /* ==========================================================================
-   Bosh sahifa: pastki panel logotipdagi "asos" chizig'i bo'lib xizmat qiladi.
-   Hero'da to'liq kenglikda, scroll boshlangach ixcham holatga o'tadi.
+   Ochiq sahifalar: pastki panel logotipdagi "asos" chizig'i bo'lib xizmat qiladi.
+   Bosh sahifa hero'sida to'liq kenglikda, scroll boshlangach ixcham holatga o'tadi.
    ========================================================================== */
-body:has(.stage) .navbar__top {
+body:has(.home, .ov) .navbar__top {
   mix-blend-mode: normal;
   --nav-ink: #0b0d12;
 }
 
 @media (min-width: 993px) {
-  body:has(.stage) .navbar__top {
+  body:has(.home, .ov) .navbar__top {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
   }
 
-  body:has(.stage) .navbar__label--desktop-right {
+  body:has(.home, .ov) .navbar__label--desktop-right {
     text-align: right;
   }
 
   /* O'ng ustun: yozuv, matn va tugma bitta chap chiziqda */
-  html[data-split] body:has(.stage) .navbar__label--desktop-right {
+  html[data-split] body:has(.home, .ov) .navbar__label--desktop-right {
     position: absolute;
     left: var(--aside-left);
     text-align: left;
   }
 
-  body:has(.stage) .navbar__mobile-labels {
+  body:has(.home, .ov) .navbar__mobile-labels {
     display: none;
   }
 }
 
-html[data-nav-top="dark"] body:has(.stage) .navbar__top {
+html[data-nav-top="dark"] body:has(.home, .ov) .navbar__top {
   --nav-ink: #ffffff;
 }
 
-body:has(.stage) .navbar__label {
+body:has(.home, .ov) .navbar__label {
   color: var(--nav-ink);
   text-transform: none;
   font-weight: 500;
@@ -215,12 +215,12 @@ body:has(.stage) .navbar__label {
   transition: color 0.35s ease;
 }
 
-body:has(.stage) .navbar__top svg path {
+body:has(.home, .ov) .navbar__top svg path {
   fill: var(--nav-ink) !important;
   transition: fill 0.35s ease;
 }
 
-body:has(.stage) .navbar__bottom {
+body:has(.home, .ov) .navbar__bottom {
   --bar-bg: #0b0d12;
   --bar-ink: #ffffff;
   height: 76px;
@@ -234,7 +234,7 @@ body:has(.stage) .navbar__bottom {
     color 0.35s ease, transform 0.6s cubic-bezier(0.76, 0, 0.18, 1);
 }
 
-body:has(.stage) .navbar__bottom::before {
+body:has(.home, .ov) .navbar__bottom::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -244,26 +244,26 @@ body:has(.stage) .navbar__bottom::before {
   transition: transform 0.6s cubic-bezier(0.3, 0, 0.1, 1), background-color 0.35s ease;
 }
 
-body:has(.stage) .navbar__bottom > * {
+body:has(.home, .ov) .navbar__bottom > * {
   position: relative;
   transition: opacity 0.6s ease;
 }
 
-html:not([data-nav-ready]) body:has(.stage) .navbar__bottom > * {
+html:not([data-nav-ready]) body:has(.home, .ov) .navbar__bottom > * {
   opacity: 0;
 }
 
-html[data-nav-compact] body:has(.stage) .navbar__bottom {
+html[data-nav-compact] body:has(.home, .ov) .navbar__bottom {
   width: min(29rem, calc(100% - 2 * var(--page-gutter)));
   height: 58px;
 }
 
-html[data-nav-compact][data-nav-bar="dark"] body:has(.stage) .navbar__bottom {
+html[data-nav-compact][data-nav-bar="dark"] body:has(.home, .ov) .navbar__bottom {
   --bar-bg: #ffffff;
   --bar-ink: #0b0d12;
 }
 
-body:has(.stage) .navbar__top > * {
+body:has(.home, .ov) .navbar__top > * {
   transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -271,21 +271,25 @@ html[data-nav-compact] body:has(.stage) .navbar__label {
   opacity: 0;
 }
 
-html[data-nav-away] body:has(.stage) .navbar__logo {
+html[data-nav-away] body:has(.ov) .navbar__label {
+  opacity: 0;
+}
+
+html[data-nav-away] body:has(.home, .ov) .navbar__logo {
   opacity: 0;
   transform: translateY(-150%);
 }
 
-html[data-nav-hidden] body:has(.stage) .navbar__bottom {
+html[data-nav-hidden] body:has(.home, .ov) .navbar__bottom {
   transform: translateY(calc(100% + 2 * var(--page-gutter)));
 }
 
-body:has(.stage) .navbar__ov svg path {
+body:has(.home, .ov) .navbar__ov svg path {
   fill: currentColor;
 }
 
 /* Keng holatda panel teng bo'lakli katta tugmalar qatori, ixcham holatda oddiy menyu */
-body:has(.stage) .navbar__links {
+body:has(.home, .ov) .navbar__links {
   align-self: stretch;
   align-items: stretch;
   gap: 0;
@@ -294,7 +298,7 @@ body:has(.stage) .navbar__links {
   letter-spacing: -0.02em;
 }
 
-body:has(.stage) .navbar__links > * {
+body:has(.home, .ov) .navbar__links > * {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -306,7 +310,7 @@ body:has(.stage) .navbar__links > * {
 }
 
 @media (min-width: 993px) {
-  body:has(.stage) .navbar__ov {
+  body:has(.home, .ov) .navbar__ov {
     width: 0;
     margin: 0;
     opacity: 0;
@@ -314,21 +318,21 @@ body:has(.stage) .navbar__links > * {
     transition: width 0.8s cubic-bezier(0.76, 0, 0.18, 1), margin 0.8s cubic-bezier(0.76, 0, 0.18, 1), opacity 0.4s ease;
   }
 
-  body:has(.stage) .navbar__links {
+  body:has(.home, .ov) .navbar__links {
     font-size: clamp(1.15rem, 1.6vw, 1.75rem);
     transition: font-size 0.8s cubic-bezier(0.76, 0, 0.18, 1), opacity 0.6s ease;
   }
 
-  body:has(.stage) .navbar__links > * {
+  body:has(.home, .ov) .navbar__links > * {
     padding-inline: clamp(1rem, 1.4vw, 1.7rem);
     box-shadow: inset 1px 0 0 color-mix(in srgb, var(--bar-ink) 22%, transparent);
   }
 
-  body:has(.stage) .navbar__links > :first-child {
+  body:has(.home, .ov) .navbar__links > :first-child {
     box-shadow: none;
   }
 
-  body:has(.stage) .navbar__links > *::after {
+  body:has(.home, .ov) .navbar__links > *::after {
     content: "";
     flex: none;
     width: 0.62em;
@@ -338,18 +342,18 @@ body:has(.stage) .navbar__links > * {
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s ease, opacity 0.3s ease;
   }
 
-  body:has(.stage) .navbar__links > *:hover {
+  body:has(.home, .ov) .navbar__links > *:hover {
     opacity: 1;
     transform: none;
     background: #82d9ff;
     color: #0b0d12;
   }
 
-  body:has(.stage) .navbar__links > *:hover::after {
+  body:has(.home, .ov) .navbar__links > *:hover::after {
     transform: translate(3px, -3px);
   }
 
-  html[data-nav-compact] body:has(.stage) .navbar__ov {
+  html[data-nav-compact] body:has(.home, .ov) .navbar__ov {
     width: 36px;
     margin: 0 0.6rem 0 1.2rem;
     opacity: 1;
@@ -362,36 +366,36 @@ body:has(.stage) .navbar__links > * {
     pointer-events: none;
   }
 
-  html[data-nav-compact] body:has(.stage) .navbar__links {
+  html[data-nav-compact] body:has(.home, .ov) .navbar__links {
     font-size: 1.05rem;
   }
 
-  html[data-nav-compact] body:has(.stage) .navbar__links > * {
+  html[data-nav-compact] body:has(.home, .ov) .navbar__links > * {
     justify-content: center;
     padding-inline: 0.4rem;
     box-shadow: none;
   }
 
-  html[data-nav-compact] body:has(.stage) .navbar__links > *::after {
+  html[data-nav-compact] body:has(.home, .ov) .navbar__links > *::after {
     width: 0;
     opacity: 0;
   }
 }
 
 @media (max-width: 992px) {
-  body:has(.stage) .navbar__bottom,
-  html[data-nav-compact] body:has(.stage) .navbar__bottom {
+  body:has(.home, .ov) .navbar__bottom,
+  html[data-nav-compact] body:has(.home, .ov) .navbar__bottom {
     height: 60px;
     width: calc(100% - 2 * var(--page-gutter));
     padding: 0 0.4rem;
     background: color-mix(in srgb, var(--bar-bg) 14%, transparent);
   }
 
-  body:has(.stage) .navbar__links {
+  body:has(.home, .ov) .navbar__links {
     font-size: clamp(0.95rem, 3.9vw, 1.15rem);
   }
 
-  body:has(.stage) .navbar__links > * {
+  body:has(.home, .ov) .navbar__links > * {
     justify-content: center;
     padding: 0;
   }

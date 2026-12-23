@@ -1,0 +1,1074 @@
+{
+ "portfolio": {
+  "categories": [
+   {
+    "id": "1b88734d-c7e9-491a-a104-d50c0cdae1e1",
+    "title": "Web & Creative Development",
+    "slug": "web-creative"
+   },
+   {
+    "id": "07f66e32-a2f7-48a5-bb9f-13fd81f16d9c",
+    "title": "Visual & Brand",
+    "slug": "visual-brand"
+   },
+   {
+    "id": "d1b30847-47aa-41ad-a6e9-e85ee22cddab",
+    "title": "UX/UI & Product",
+    "slug": "uxui-product"
+   },
+   {
+    "id": "7009bd1c-2528-4803-8fd8-3bb5551b3fec",
+    "title": "3D & Motion",
+    "slug": "3d-motion"
+   }
+  ],
+  "items": [
+   {
+    "id": "dff80f86-4068-4f8e-ab8e-851eae5d51df",
+    "title": "Motion ELD",
+    "slug": "motion-eld",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552912/zfrg2qjat5dqubvaxmgw.png",
+    "excerpt": "Motion ELD UX/UI Design",
+    "year": 2026,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552630/n5jezsvdz1mxb05qmn0o.png",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552631/foupjj0qho2jcnfdy2we.png",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552635/vhqjxti1e6feasvkwmio.png",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552627/ogjw4zdkztnppxfvwbmp.png",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552637/mpbmfrzegflej6m0gkeq.png",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552638/e39wgt7dpalcicyye1x4.png",
+      "type": "image"
+     }
+    ],
+    "sections": [],
+    "is_featured": false,
+    "created_at": "2026-09-16T09:57:48.503179",
+    "categories": {
+     "slug": "web-creative",
+     "title": "Web & Creative Development"
+    }
+   },
+   {
+    "id": "1eadb6b3-4487-4370-aeb0-b99a6db31d39",
+    "title": "Workspace",
+    "slug": "workspace",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789646947/ztu4quuycc6e4t29bk4y.webp",
+    "excerpt": "Workspace UX/UI Design",
+    "year": 2026,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647023/lpzgvxmral4azn9nrglj.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647019/fsoj0npowt3xx3vveest.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647017/nvbai2qhlrrd2rblu5hz.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647014/mfl2pqen1jqfw4brlmfe.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647013/pfnama9dsvmzojfgs4e3.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647010/nzlpvyhnnsti8defy7gm.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647006/uxdxdnb7e3hzbbtn6zc6.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789647003/r9l0tnuasqxe61hwifhk.webp",
+      "type": "image"
+     }
+    ],
+    "sections": [
+     {
+      "title": "Workspace UX/UI Design",
+      "content": "KDB Bank ichki Intranet tizimi uchun Workspace, Industry Analysis va IT Passport bo‘limlarining UX/UI dizaynini ishlab chiqdim. Tizim tasklar, service requestlar, IT muammolari va businessdan keladigan takliflarni boshqarish jarayonlarini bir joyga jamlaydi. \n\nDizayn jarayoni bank xodimlari o‘rtasida o‘tkazilgan so‘rovnoma orqali ularning kundalik muammolari va ehtiyojlarini o‘rganishdan boshlandi. Yig‘ilgan ma’lumotlar tahlil qilinib, asosiy jarayonlar va workflow’lar shakllantirildi. \n\nKeyingi bosqichda UX flow va wireframe’lar ishlab chiqilib, murakkab ichki jarayonlarni tushunarli va qulay interfeysga aylantirishga e’tibor qaratildi."
+     }
+    ],
+    "is_featured": false,
+    "created_at": "2026-09-17T12:11:11.115702",
+    "categories": {
+     "slug": "uxui-product",
+     "title": "UX/UI & Product"
+    }
+   },
+   {
+    "id": "94497414-c34e-4994-855d-fdb0834de5c6",
+    "title": "NTP Freight",
+    "slug": "ntp-freight",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374160/kpqlrg4xm5bzg5mdaevm.webp",
+    "excerpt": "NTP Freight — Brend identikasi va web dizayn",
+    "year": 2023,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374189/izumnio5ybkh0vls3xpj.jpg",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374202/mqorfsmw8dydatogbosi.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374200/hcul23r9wg5kiezg82zg.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374204/c7culzg2ivljvyk3wngc.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374184/pzol8sqkuzy69lf3cahm.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374182/iu73krurbayo7ofinzmr.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374186/d0jtd220cddeb9xclphu.jpg",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374181/c0buax7fnl5zswbqf9up.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374179/uhcdxhywx5rf888dw0xn.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374177/qbhifekbrttf4hwit78q.jpg",
+      "type": "image"
+     }
+    ],
+    "sections": [
+     {
+      "title": "NTP Freight",
+      "content": "Loyiha doirasida logo va brend identikasi, website dizayni, ranglar, grafik elementlar va illustrationlar ishlab chiqildi.\n\nWebsite’da kompaniya xizmatlari va kerakli ma’lumotlarni sodda va tushunarli ko‘rsatish uchun struktura va sahifalar dizayni tayyorlandi.\n\nShuningdek, Blender’da yuk mashinalari va boshqa transport vositalarining 3D modellari va renderlari tayyorlanib, website va boshqa materiallarda qo‘llanildi.\n\nBranding, web/UI, 3D va illustration bir loyiha doirasida ishlab chiqildi."
+     }
+    ],
+    "is_featured": false,
+    "created_at": "2026-09-15T06:29:49.458493",
+    "categories": {
+     "slug": "uxui-product",
+     "title": "UX/UI & Product"
+    }
+   },
+   {
+    "id": "b02dbb3f-20ca-482e-9197-12d97817c19b",
+    "title": "Imperial",
+    "slug": "imperial",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462047/zyvnmaz4o7m65scet7db.webp",
+    "excerpt": "Imperial Club City — Web dizayn va 3D",
+    "year": 2023,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789462811/w0fl1bmng7ichhhgqiwx.mp4",
+      "type": "video"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462987/ooa2xropzvn0sevhy7xw.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462984/wg1zxbloko8rnjmlfna4.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462982/cfpbcheh7d46kcwnw9b2.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462980/m2r0wdrmwmmgxupaanlz.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462978/mppqgdscb7ehol6dklgk.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462976/wximvdpgxunlhc0wnjpe.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462966/iw2afj2blbzk2jxfb1ib.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462968/atnbne9pqyhcucm9k6uh.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462970/wnclwdw0teisp6x9ra1f.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462972/e27duissgp3qjtbjzha3.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462973/tsy4ktph06e6bdyornv7.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462975/ua16dz8cq2ednjl4s3gl.webp",
+      "type": "image"
+     }
+    ],
+    "sections": [
+     {
+      "title": "Imperial Club City",
+      "content": "Imperial Club City turar-joy majmuasi uchun website dizayni ishlab chiqildi.\n\nSaytda majmua, xonadonlar, qavatlar, infratuzilma va boshqa ma’lumotlarni ko‘rsatish uchun alohida sahifalar va interaktiv elementlar yaratildi. Xonadon tanlash va qavatlar bo‘yicha ko‘rish imkoniyati ham qo‘shildi.\n\nLoyiha uchun 3D bino modeli, 360° ko‘rish va Spline orqali interaktiv 3D xarita tayyorlandi. Website’ning desktop va mobile versiyalari ham ishlab chiqildi.\n\nAsosiy e’tibor web dizayn, 3D va interactionga qaratildi."
+     }
+    ],
+    "is_featured": false,
+    "created_at": "2026-09-15T09:04:11.693016",
+    "categories": {
+     "slug": "web-creative",
+     "title": "Web & Creative Development"
+    }
+   },
+   {
+    "id": "7c63853a-cd2d-4927-9eb6-a360ead9f238",
+    "title": "CHACMAC",
+    "slug": "chacmac",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389594/ogrtv9prjmxqjxvdgj3b.webp",
+    "excerpt": "",
+    "year": 2023,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789389646/q4f7f2o8bcdn15n8uhq8.mp4",
+      "type": "video"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389596/sxmqnht2tgdbqmyv5rna.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389599/nz78iwththx4pyvsckkl.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389589/jao9c8wyivwxqua3jm2u.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389593/sd0lcpqjerebehho4owm.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389591/ixjarvnawtzgfkdfdzu3.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389588/e8axxnkwzpkwcikaj3bu.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789390228/yplgqlkob3jro1g3pye9.jpg",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789390236/qltynlmqu3skbcoytor0.jpg",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789390242/s5ej4gsh8nasgcscui16.jpg",
+      "type": "image"
+     }
+    ],
+    "sections": [
+     {
+      "title": "CHACMAC",
+      "content": "CHACMAC uchun to‘liq brend identikasi ishlab chiqildi. Logo, ranglar, typography va asosiy grafik elementlar shakllantirildi.\n\nYaratilgan visual identity asosida SMM, reklama materiallari, packaging, kiyimlar, aksessuarlar, avtomobil va boshqa brend materiallari uchun dizaynlar tayyorlandi.\n\nBrendning turli muhitlarda qo‘llanishini ko‘rsatish uchun mockup va boshqa vizual materiallar ham ishlab chiqildi."
+     }
+    ],
+    "is_featured": false,
+    "created_at": "2026-09-15T05:51:25.66636",
+    "categories": {
+     "slug": "visual-brand",
+     "title": "Visual & Brand"
+    }
+   },
+   {
+    "id": "7697d22f-5166-4423-a64f-7fd8a2b169ae",
+    "title": "NRG PARK",
+    "slug": "nrg-park",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789471736/uafiwm44lx0r2winwl0r.webp",
+    "excerpt": "NRG PARK — UX/UI dizayn",
+    "year": 2022,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789470538/mfe7bzlpltkii2opxck6.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789470515/mksnistmvev75h35taiy.mp4",
+      "type": "video"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789470536/aklb5eglqahhxotjgp7a.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789470534/drebantpxbgu5zxdhxkw.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789470531/lp9azzwimx3ocyklkdgb.webp",
+      "type": "image"
+     },
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789470529/xzk7gxhknum7lrxpu5zj.webp",
+      "type": "image"
+     }
+    ],
+    "sections": [
+     {
+      "title": "NRG PARK",
+      "content": "NRG PARK turar-joy majmuasi uchun website’ning UX/UI dizayni ishlab chiqildi.\n\nSaytda xonadon tanlash, qavatlar va kvartira planlarini ko‘rish, infratuzilma, joylashuv xaritasi va loyiha haqida ma’lumotlar uchun alohida sahifalar tayyorlandi. Kvartira tanlash jarayoni va ariza qoldirish funksiyasi ham dizayn qilindi.\n\nLoyiha davomida interaktiv xarita, 360° ko‘rinish va boshqa interactionlar ham ishlab chiqildi. Desktop va mobile uchun moslashtirilgan versiyalar tayyorlandi."
+     }
+    ],
+    "is_featured": false,
+    "created_at": "2026-09-15T11:30:27.935032",
+    "categories": {
+     "slug": "web-creative",
+     "title": "Web & Creative Development"
+    }
+   },
+   {
+    "id": "ca83bb00-5a7a-45b1-bda7-dc56d40a9ff9",
+    "title": "Kervanyol",
+    "slug": "kervanyol",
+    "cover_type": "image",
+    "cover_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789472340/sqliiahxkuo8hxq1wl8b.jpg",
+    "excerpt": "Onlayn marketplace — UX/UI dizayn",
+    "year": 2020,
+    "gallery": [
+     {
+      "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789472424/qlovxe71ooaj6stri7fs.webp",
+      "type": "image"
+     }
+    ],
+    "sections": [
+     {
+      "title": "Kervanyol",
+      "content": "Onlayn marketplace uchun UX/UI dizayn ishlab chiqildi.\n\nLoyiha uchun vizual uslub, typography, ranglar va sayt strukturasi tayyorlandi. Mahsulotlar katalogi, kategoriya, mahsulot sahifasi, qidiruv, savatcha, buyurtma berish va shaxsiy kabinet kabi asosiy sahifalar dizayn qilindi.\n\nShuningdek, turli user flow va interactionlar ishlab chiqilib, saytning desktop va mobile versiyalari tayyorlandi."
+     }
+    ],
+    "is_featured": false,
+    "created_at": "2026-09-15T11:40:34.353006",
+    "categories": {
+     "slug": "uxui-product",
+     "title": "UX/UI & Product"
+    }
+   }
+  ]
+ },
+ "gallery": [
+  {
+   "id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+   "title": "SMD",
+   "items": [
+    {
+     "id": "a249fb0c-e60a-48f9-8409-aec8b7863af5",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523366/gqyaoldjoddh4fjdubrf.png"
+    },
+    {
+     "id": "40d20e17-8fa0-4926-9724-2935cd6a67ae",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523371/bgfzw5lfywxlbm79cidd.png"
+    },
+    {
+     "id": "c4f53cf4-d570-450d-9c0d-e2417e1efdd7",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523375/kserlz4rhadwx8l2trn2.png"
+    },
+    {
+     "id": "f79c5126-c914-4d19-a3c5-d6ee173cb0a5",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523380/hukqe49w8hp5dqeviacq.png"
+    },
+    {
+     "id": "10845a0f-ec10-4ec6-b9f9-74268f03835c",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523385/uhf7hzqipcf7wcnr3bei.png"
+    },
+    {
+     "id": "fe87c580-4e5b-48b0-8ec0-4fe8ff369189",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523388/i7qzkdvqfocqiqsbqwrz.png"
+    },
+    {
+     "id": "46cb0292-8cfd-4633-845e-311d947a0eff",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523392/jvpjoglvj4s1a5ut1ego.png"
+    },
+    {
+     "id": "441f07b2-f964-43bf-8cf5-1f5d3a2647ea",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523395/maduqnkykqgyxrbvmgcb.png"
+    },
+    {
+     "id": "1b9c7913-4ba8-4a2e-8304-34d29f0f877c",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523398/yxvcvkkq6ve790vhxoel.png"
+    },
+    {
+     "id": "2aea31b5-5375-4e91-a35a-37170cb76ec2",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523401/h7aezmpjdybrp1a2luho.png"
+    },
+    {
+     "id": "51aaed99-ade9-4ad3-8741-bdf792c4a87f",
+     "section_id": "063504f8-6930-4da5-9a18-fc7a6c47f2e0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788523405/fl0ynvmiw17vx3kxrlcg.png"
+    }
+   ]
+  },
+  {
+   "id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+   "title": "Visual Design",
+   "items": [
+    {
+     "id": "efdb8cb2-5fa1-4822-b919-21c359f583b6",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650773/btmoutbwyfsx7svf0gia.webp"
+    },
+    {
+     "id": "c6179821-db2b-435f-b41a-e77ffacfe572",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650775/wcr2fydkf9xivsjo7wuq.webp"
+    },
+    {
+     "id": "16438c48-4db9-4148-b4d9-73e10994de1b",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650777/y6c1yvpnkrs2apvdqbbt.webp"
+    },
+    {
+     "id": "d52b1398-1df3-4649-b70c-151a99d10926",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650779/w2kokraauuavawpfih6p.webp"
+    },
+    {
+     "id": "4b989bac-ada7-424a-aa9f-974134e06417",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650781/ufbvkjx93cbopjujptqk.webp"
+    },
+    {
+     "id": "b42a4c1b-59f4-4226-9d3e-50cfed1d3488",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650782/aoetbqfamxjs1llua4io.webp"
+    },
+    {
+     "id": "a667b444-e239-4d7f-a2a3-080fa0a41178",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650784/hqekvjassgirm6rfrhgl.webp"
+    },
+    {
+     "id": "10b3e5e9-674c-4a1d-a733-c785424d6942",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650787/buomn9ylk395hkxqq11x.webp"
+    },
+    {
+     "id": "9b7c1b59-9121-4507-9a60-be91ab7606d4",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650790/tlxdntkzi3mvxgzpomxr.webp"
+    },
+    {
+     "id": "2223990f-b7a7-461d-8004-3d931de8c317",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650791/gdi1ky3eayd9wcooggnd.webp"
+    },
+    {
+     "id": "e0530bd0-e20b-4d76-ad35-155e87417228",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650793/se8g4zs6w3qia3eslyjf.webp"
+    },
+    {
+     "id": "0967fb07-1a8b-477c-a1e6-b44f11e2a038",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650795/hulmiziluk4usp4z2onc.webp"
+    },
+    {
+     "id": "378c83ce-eb5d-4c04-9edd-ca9daaf1753a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650797/iggyzjdilgbmkwcy4piz.webp"
+    },
+    {
+     "id": "ed62a15e-d52c-432a-a219-98fa02a7b67c",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650799/txa3wjizbomq2fay7hqy.webp"
+    },
+    {
+     "id": "09dae91b-1ff8-4241-be75-2ccab8b6e990",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650801/fxiyo0pn4hbaz1fw94cz.webp"
+    },
+    {
+     "id": "7dcc3812-cbd1-487b-aa13-653168a23db9",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650803/bjqdv76a08r27hjc65pd.webp"
+    },
+    {
+     "id": "2940572d-d05f-48a8-9786-689d4af921e1",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650805/v3pinxaolpuzv1fco2tj.webp"
+    },
+    {
+     "id": "b1368197-9efe-408f-9463-e404c35e82ed",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650807/winzaxxiva4d9dfotrgm.webp"
+    },
+    {
+     "id": "87f58a15-872b-4991-8a9f-b69ea4305322",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650809/z26deedhpntsgwlcjhsu.webp"
+    },
+    {
+     "id": "a64cfb59-4f9b-43ce-a63e-7ffdf441fcf0",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650811/yuwywndruc2sj9ce2jds.webp"
+    },
+    {
+     "id": "886cb539-d004-4eec-927f-bfa5bb2dffc3",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650813/jxa2kx0rqzyy0paudr5u.webp"
+    },
+    {
+     "id": "35afdece-ed1f-4d1d-95b4-1bdeab13feda",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650816/byaghjzs4cpxz8gvqyha.webp"
+    },
+    {
+     "id": "15e91144-8c23-491b-abb8-7042261fb8d7",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650818/exoln94wtkpfdj7rdquj.webp"
+    },
+    {
+     "id": "c442c042-2ba2-4f7c-b4ca-7841328bfa79",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650820/baiqdshamz1rx6azezpf.webp"
+    },
+    {
+     "id": "875e468e-e87a-4e1a-b1cf-d2dcc843cb46",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650822/dih6uiffwyrlpeqryuff.webp"
+    },
+    {
+     "id": "cc12dc2f-63ee-4bda-bc9c-c2f0044fc899",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650824/muswhxidezivup9nfz3j.webp"
+    },
+    {
+     "id": "8a65d821-560e-4d36-b587-85cb4bcee852",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650825/yvvha8c8kv0plwhavr6h.webp"
+    },
+    {
+     "id": "e4cdbde7-8662-4c85-a77d-a7d7939f6aad",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650827/fkhemb6zguwxpgkz8v9f.webp"
+    },
+    {
+     "id": "26c74a17-6494-4ef0-a633-e2902a6284e1",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650828/ltsllyigb3n77jrs7xjz.webp"
+    },
+    {
+     "id": "b93b73bf-98b7-415d-9f23-a9448114ea24",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650830/xhn0lic4imtfhazf3gjm.webp"
+    },
+    {
+     "id": "bfb36943-8e00-4ed6-8a1f-4aa24599e827",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650832/imhxzbsjwmctpfqgvtqd.webp"
+    },
+    {
+     "id": "04164f22-8306-406b-9b58-57c96d057fa7",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650834/pbrnotfin14o3snxrvxu.webp"
+    },
+    {
+     "id": "7324352e-d906-480e-88f0-bed442acf718",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650836/gbxntoddegmdmydwxia0.webp"
+    },
+    {
+     "id": "21ddda7e-0d55-473c-9f1b-71a2db97d09d",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650838/dizry6vqsidlpgnzwd2w.webp"
+    },
+    {
+     "id": "37b73e6a-2608-457f-9808-bf919ec56eb0",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650840/vk7uy5mq5wtmeq1wnhkp.webp"
+    },
+    {
+     "id": "ae078107-7ea9-41a7-8fb3-8925927beb77",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650842/fubzh3bma9e6qhdrcsx8.webp"
+    },
+    {
+     "id": "90ce3b71-a493-4cc3-a7cc-248a6acbe370",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650844/wvxhlq0wiz3j5zg1nkkq.webp"
+    },
+    {
+     "id": "fed378bc-1aa6-4610-8f7d-950c2c193662",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650846/touxr6db0sc9ojxlrm1d.webp"
+    },
+    {
+     "id": "2f72818d-39d6-415c-a439-aada59c2ccb0",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650849/mokpbfknl35ljkmp5zrs.webp"
+    },
+    {
+     "id": "c6749bc7-d111-4009-ae74-59ea66b848ea",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650850/obn3fij9c0xb4adfwjx2.webp"
+    },
+    {
+     "id": "d6537592-4413-4f67-977c-ff2c9282db51",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650852/rjzenz09pcznpah3kiaw.webp"
+    },
+    {
+     "id": "e1d1918f-1dd6-4caa-8531-45c22a134e3a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650853/i4f0wvapucmw6pudv7i6.webp"
+    },
+    {
+     "id": "73f7ee21-e6bd-44b5-954a-543187359b4d",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650855/yok8syvbqe5t8iqkv86b.webp"
+    },
+    {
+     "id": "6ec3bde3-5c32-4046-8dc8-c65092021326",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650856/woykgltrmib2dok6qorg.webp"
+    },
+    {
+     "id": "6f44df79-110c-4619-adb4-b172e5370201",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650858/e1a0ojmizwibeyaz2y69.webp"
+    },
+    {
+     "id": "2942544d-0e0a-4b14-aaf9-aee1cb6fade7",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650860/s99waaww3hdl0hjh6ou6.webp"
+    },
+    {
+     "id": "d379c483-621d-47ce-bbf2-59a6252e245c",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650861/gmwunhrj0jh6cmlszut9.webp"
+    },
+    {
+     "id": "8f3c01ea-6ca4-4857-a304-f119f85963c3",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650863/ujn6jozy2of1551rd54g.webp"
+    },
+    {
+     "id": "095c3670-7f29-407d-847b-d4f50e486f4d",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650865/kbgjbgvbdu6nfwcsnabf.webp"
+    },
+    {
+     "id": "83e294fb-7349-4642-95b3-c13ae943ff76",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650866/hjbr1zd0gnnpmeq8tyt4.webp"
+    },
+    {
+     "id": "991881ea-bc8e-4088-8341-23af464a19b3",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650868/ypg0iiqigziovjnwaukp.webp"
+    },
+    {
+     "id": "6e20ff73-e540-4008-b129-f9a808b2f5c2",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650870/hwd75na2jd9xu92t3rf6.webp"
+    },
+    {
+     "id": "46fbd525-5e5f-47b8-ab23-5a7ee117e949",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650872/guuvg3ehzaeiwwsbshii.webp"
+    },
+    {
+     "id": "c3a8ba22-b98c-4fe9-95df-eb9f5193ae52",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650874/q2kg95h1kisyti5yvevi.webp"
+    },
+    {
+     "id": "7869a53f-bd04-4c7b-ba38-21c85aa57560",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650876/vodghfci3hkht9i5xnhx.webp"
+    },
+    {
+     "id": "538aa181-d886-4431-84bd-28eb8cc794c1",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650878/sfkvuckso0udvcudq0ew.webp"
+    },
+    {
+     "id": "e0bcaa18-5d0e-4b70-b0d2-30ebe949cf68",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650880/ohdjp80ehmb2xdxfyvkm.webp"
+    },
+    {
+     "id": "a3a60c61-8474-47be-a370-4a7c44918667",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650882/s53jhxhxbggrtfgnfe5f.webp"
+    },
+    {
+     "id": "b7747ade-bb02-443b-8890-4aee0a64a152",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650884/wuv1llu1ynwzclarl1cl.webp"
+    },
+    {
+     "id": "2e6cb31d-9eef-4d73-8f83-2df5e7c3b5d5",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650885/tc580oirjsqnfk4kj6oq.webp"
+    },
+    {
+     "id": "43912974-54f6-4fc8-9063-f8c78ce0dc5f",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650887/u9mknn2zdirjsmojwujn.webp"
+    },
+    {
+     "id": "2ffdd14f-23a7-4875-8efa-244c42ca23e8",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650888/nfnhdnjtt0zhhwjuyrmi.webp"
+    },
+    {
+     "id": "e7835e99-5eda-47cb-b6eb-2e07be4b6d6e",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650890/l36misjtihsc4lz6vlv7.webp"
+    },
+    {
+     "id": "55ae8b8c-090e-4f61-a118-f2fd72c282e1",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650892/ixrmt49aop4oaziv7juj.webp"
+    },
+    {
+     "id": "fffec21b-7920-4612-9beb-c33b3d411458",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650894/q7pdbdnqsbbok2bcgatc.webp"
+    },
+    {
+     "id": "b808e12e-2543-441c-a6bf-56a0b0e0833a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650895/eh9dqnuc0q1jo7qnqa7z.webp"
+    },
+    {
+     "id": "83fef923-0274-464b-9370-51857569ecea",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650896/pkeczssm5t7s9h3u8rmb.webp"
+    },
+    {
+     "id": "b2003ee3-d56f-432d-8a30-a02538f0ea8b",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650898/kiuxnyydz0irdapclexl.webp"
+    },
+    {
+     "id": "73b40e3e-a477-4c30-8204-1f2964c4ac4a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650899/n70aaxfzht9mcgj05aku.webp"
+    },
+    {
+     "id": "4034cb98-64a7-47b8-9b71-6415a7ce3f63",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650901/qckdcluvl8ejt3jr4wyk.webp"
+    },
+    {
+     "id": "dfc6ecdd-f89a-4c78-a68b-0d2e81f5357a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650902/weruk9mywdhkqizxvore.webp"
+    },
+    {
+     "id": "74723251-1945-4230-a703-92a1d2087e25",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650904/f6x4rvh20ihx1miuglrz.webp"
+    },
+    {
+     "id": "8a3e9d76-e8b7-4d37-93f9-ee13d8723b7f",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650906/b6c3bnznynuttscoahwm.webp"
+    },
+    {
+     "id": "92eba287-81fd-441d-af95-8a66875fe13a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650907/iqfjhbycqr5rnd4eruoh.webp"
+    },
+    {
+     "id": "b0c283eb-4a43-404a-9702-4282f2c53ce5",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650909/mz6a0a1ucbdzigljfp5h.webp"
+    },
+    {
+     "id": "93a25123-975a-47df-b3b9-d73e0ba6fc5c",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650912/v3rvtyhlswgnix84wxxu.webp"
+    },
+    {
+     "id": "8c41c61a-1af3-4421-b067-10127d05b002",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650914/pfdncv3y52f7vnpgig1y.webp"
+    },
+    {
+     "id": "008919c4-d4eb-4995-86b7-28353f83c2e7",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650916/cmj7avraet2jqojpnh6y.webp"
+    },
+    {
+     "id": "9a6d29ff-f22e-413c-b32c-2cfc0c160608",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650918/mnunwi4zmmcqbvfkuott.webp"
+    },
+    {
+     "id": "65081a9d-e4e3-4480-bde7-833160352ca6",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650920/ofaghjq12pdvah7khfbh.webp"
+    },
+    {
+     "id": "5c9f9cb0-8a2f-4bb3-822a-a6338b3cbb16",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650922/kno47xqpixmmzl4csthr.webp"
+    },
+    {
+     "id": "2c9b8077-fc8a-445c-b1a0-5b63dfc53bc9",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650924/zuqwapn5bbdpp7cizr8d.webp"
+    },
+    {
+     "id": "a0fe6307-f611-42ab-9a22-06e73ea8dfc9",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650926/nrmhkxlbypdz8rzjf4dx.webp"
+    },
+    {
+     "id": "22d2cda5-c152-4b26-974d-ebed6cbb105a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650928/kiotutcisse7a1f9ajah.webp"
+    },
+    {
+     "id": "158e79f3-d1ef-456b-8be0-5eeac52fd810",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "image",
+     "url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789650930/d6bj37kmgdwfozvdc9oo.webp"
+    },
+    {
+     "id": "d319fbaa-81ac-48a6-b6e9-495026ebd87f",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789653364/tdof4jejq99lx1s0ct6k.mp4"
+    },
+    {
+     "id": "e604a10b-de13-495f-9fad-866e84bdddf3",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654020/zzb7vcz67wwk2yermh4x.mp4"
+    },
+    {
+     "id": "001d717c-7315-4930-a7a8-2d1432829af1",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654027/jdr2ghfzcyzjl7njen96.mp4"
+    },
+    {
+     "id": "af92fe27-c80d-42ba-82ed-f02a1339bc73",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654031/ikckvbyoaas91gzk2z1r.mp4"
+    },
+    {
+     "id": "c530382d-7e3e-43e5-a9bf-7938b224a65a",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654035/pzjer0oylseguewjih2y.mp4"
+    },
+    {
+     "id": "4980dc0b-27b8-4a5e-8a77-41e8ac002a58",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654045/ecqo7gtpowijleg8mgim.mp4"
+    },
+    {
+     "id": "f5ccbb3f-3abf-4565-bc33-3883931dc900",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654049/ixxerswopas5v3i5kzvt.mp4"
+    },
+    {
+     "id": "92a6a56a-b794-4656-96e8-5af701944942",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654054/csovwnyydgqkydxcd9yv.mp4"
+    },
+    {
+     "id": "29781fda-06e8-41df-bc68-d06b4828e5f2",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654060/jhdmj4vnfzskypozv57o.mp4"
+    },
+    {
+     "id": "73d9fe2b-c892-489b-9435-94c95f4d9763",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654064/iw0yccmuwew0donauvsg.mp4"
+    },
+    {
+     "id": "0dac5578-cf56-4d9c-8e66-e5d6a7d2ad39",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654162/zpxszlhpwm6j3ue2fzgq.mp4"
+    },
+    {
+     "id": "26a326a3-6e2d-4bc1-993c-bfffe5a5aa0b",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654366/qdnirfxfynth75tsum06.mp4"
+    },
+    {
+     "id": "68e336ff-c2a4-492c-adbb-59dc14de3efa",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654375/v9lv3quxuzxxns8rlmdt.mp4"
+    },
+    {
+     "id": "b0b6d130-6aa1-48c3-8437-d45e8bc28d0b",
+     "section_id": "bad1e4b0-ea34-4ca8-aa90-968e5cccc4b0",
+     "type": "video",
+     "url": "https://res.cloudinary.com/du4c1llzs/video/upload/v1789654528/z3jip9i1zuedd2vejp6h.mp4"
+    }
+   ]
+  }
+ ]
+}

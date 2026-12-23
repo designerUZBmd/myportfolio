@@ -1,11 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRevealer } from "@/hooks/useRevealer";
-import Portfolio3DShowcase, {
-  Category,
-  PortfolioItem,
-} from "@/components/portfolio/Portfolio3DShowcase";
+import { useState } from "react";
+import Link from "next/link";
+import { useNavigation } from "@/hooks/useNavigation";
+import { useNavTheme } from "@/components/home/useNavTheme";
+import HomeFooter from "@/components/home/HomeFooter";
+import CoverMedia from "@/components/ov/CoverMedia";
+import EyeReveal from "@/components/ov/EyeReveal";
+import { coverOf, toneOf } from "@/data/covers";
+import "./portfolio.css";
+
+export interface Category {
+  id: string;
+  title: string;
+  slug: string;
+}
+
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  slug: string;
+  year?: number | string | null;
+  cover_url?: string | null;
+  cover_type?: string | null;
+  categories?: { title: string; slug: string } | { title: string; slug: string }[] | null;
+}
+
+type Span = "full" | "major" | "minor";
+
+const categoryOf = (item: PortfolioItem) =>
+  Array.isArray(item.categories) ? item.categories[0] : item.categories;
+
+/** Ritm: to'liq qator, 7+5, 5+7. Juftsiz qolgan loyiha to'liq qatorga chiqadi. */
+function spansFor(count: number): Span[] {
+  const rhythm: Span[][] = [["full"], ["major", "minor"], ["minor", "major"]];
+  const spans: Span[] = [];
+  for (let row = 0; spans.length < count; row++) {
+    const next = rhythm[row % rhythm.length];
+    spans.push(...(spans.length + next.length > count ? (["full"] as Span[]) : next));
+  }
+  return spans;
+}
 
 export default function PortfolioClient({
   categories,
@@ -16,32 +51,82 @@ export default function PortfolioClient({
   items: PortfolioItem[];
   activeCategory?: string;
 }) {
-  useRevealer();
+  useNavTheme({ inner: true });
+  const { handleNavigation } = useNavigation();
+  const [active, setActive] = useState(activeCategory ?? "");
 
-  useEffect(() => {
-    const prevBg = document.body.style.backgroundColor;
-    const prevOverflow = document.body.style.overflow;
-    const prevOverscroll = document.body.style.overscrollBehavior;
+  const choose = (slug: string) => {
+    setActive(slug);
+    window.history.replaceState(null, "", slug ? `/portfolio?category=${slug}` : "/portfolio");
+  };
 
-    document.body.style.backgroundColor = "#f5fcff";
-    document.body.style.overflow = "hidden";
-    document.body.style.overscrollBehavior = "none";
-
-    return () => {
-      document.body.style.backgroundColor = prevBg;
-      document.body.style.overflow = prevOverflow;
-      document.body.style.overscrollBehavior = prevOverscroll;
-    };
-  }, []);
+  const countOf = (slug: string) => items.filter((item) => categoryOf(item)?.slug === slug).length;
+  const filters = [
+    { slug: "", title: "Hammasi", count: items.length },
+    ...categories
+      .map(({ slug, title }) => ({ slug, title, count: countOf(slug) }))
+      .filter((filter) => filter.count > 0),
+  ];
+  const shown = active ? items.filter((item) => categoryOf(item)?.slug === active) : items;
+  const spans = spansFor(shown.length);
 
   return (
-    <>
-      <div className="revealer"></div>
-      <Portfolio3DShowcase
-        categories={categories}
-        items={items}
-        activeCategory={activeCategory}
-      />
-    </>
+    <main className="ov works">
+      <header className="masthead" data-nav-theme="light">
+        <h1 className="masthead__word works__word">
+          <span>Loyihalar</span>
+        </h1>
+        <div className="cells works__filters" role="group" aria-label="Yo'nalish bo'yicha saralash">
+          {filters.map((filter) => (
+            <button
+              key={filter.slug}
+              type="button"
+              aria-pressed={active === filter.slug}
+              onClick={() => choose(filter.slug)}
+            >
+              <span>{filter.title}</span>
+              <span>{filter.count}</span>
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className="works__grid" data-nav-theme="light">
+        {shown.map((item, i) => {
+          const category = categoryOf(item);
+          const href = `/portfolio/${category?.slug ?? "design"}/${item.slug}`;
+          const cover = coverOf({ href });
+          return (
+            <Link
+              key={`${active}-${item.id}`}
+              href={href}
+              onClick={handleNavigation(href)}
+              className={`work work--${spans[i]}`}
+            >
+              <EyeReveal className="work__frame" ring={toneOf(cover).background}>
+                <CoverMedia
+                  cover={cover}
+                  url={item.cover_url || "/images/process1.jpg"}
+                  type={item.cover_type === "video" ? "video" : "image"}
+                  frame={spans[i] === "minor" ? "tall" : "wide"}
+                  sizes={spans[i] === "full" ? "100vw" : "(max-width: 992px) 100vw, 58vw"}
+                  eager={i === 0}
+                />
+              </EyeReveal>
+              <span className="work__caption">
+                <span className="work__title">{item.title}</span>
+                <span className="work__meta">
+                  {category?.title}
+                  {item.year ? `, ${item.year}` : ""}
+                </span>
+              </span>
+            </Link>
+          );
+        })}
+        {shown.length === 0 && <p className="works__empty">Bu yo&apos;nalishda hozircha loyiha yo&apos;q.</p>}
+      </div>
+
+      <HomeFooter statement="Keyingi loyiha sizniki bo'lishi mumkin. Yozing, gaplashamiz." />
+    </main>
   );
 }

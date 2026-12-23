@@ -1,5 +1,3 @@
-import type { HomeProject } from "@/components/home/types";
-
 export interface Cover {
   /** Gorizontal ekran uchun */
   wide: string;
@@ -22,7 +20,7 @@ const cover = (slug: string, accent: string): Cover => ({
 });
 
 /**
- * Bosh sahifa uchun bitta 3D sahnada render qilingan muqovalar, loyiha slug'i bo'yicha.
+ * Bitta 3D sahnada render qilingan muqovalar, loyiha slug'i bo'yicha.
  * Ro'yxatda yo'q loyiha o'zining admin paneldagi rasmi bilan chiqadi.
  */
 const COVERS: Record<string, Cover> = {
@@ -34,5 +32,15 @@ const COVERS: Record<string, Cover> = {
   "ntp-freight": cover("ntp-freight", "#57e3cf"),
 };
 
-export const coverOf = (project: HomeProject): Cover | undefined =>
+export const coverOf = (project: { href: string }): Cover | undefined =>
   COVERS[project.href.split("/").pop() ?? ""];
+
+/** Muqova rangi va uning ustidagi matn rangi. Muqovasi yo'q loyiha moviy fonda chiqadi. */
+export function toneOf(cover: Cover | undefined): { background: string; theme: "light" | "dark" } {
+  if (!cover) return { background: "#82d9ff", theme: "light" };
+  const [r, g, b] = cover.accent;
+  return {
+    background: `rgb(${cover.accent.map((v) => Math.round(v * 255)).join(" ")})`,
+    theme: 0.299 * r + 0.587 * g + 0.114 * b > 0.4 ? "light" : "dark",
+  };
+}

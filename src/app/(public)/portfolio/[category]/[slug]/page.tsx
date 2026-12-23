@@ -1,5 +1,13 @@
 import CaseClient from "./CaseClient";
+import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import fallback from "@/data/siteFallback.json";
+import type { PortfolioCase } from "@/types/database";
+
+// Baza ulanmagan (masalan, .env.local'siz lokal ko'rik) holat uchun zaxira nusxa
+const SPARE = fallback.portfolio.items as unknown as PortfolioCase[];
+// PostgREST: so'rov ishladi, lekin bunday yozuv yo'q
+const NO_ROWS = "PGRST116";
 
 type Props = {
   params: Promise<{
@@ -8,23 +16,25 @@ type Props = {
   }>;
 };
 
-async function getCase(slug: string) {
-  const { data } = await supabase
+async function getCase(slug: string): Promise<PortfolioCase | null> {
+  const { data, error } = await supabase
     .from("portfolio_cases")
     .select(`*, categories ( title, slug )`)
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
 
+  if (error && error.code !== NO_ROWS) return SPARE.find((c) => c.slug === slug) ?? null;
   return data;
 }
 
 async function getNextCase(currentSlug: string) {
-  const { data } = await supabase
+  const { data: rows, error } = await supabase
     .from("portfolio_cases")
-    .select(`id, slug, title, categories ( title, slug )`)
+    .select(`id, slug, title, cover_url, categories ( title, slug )`)
     .eq("is_published", true)
     .order("created_at", { ascending: false });
+  const data = error ? SPARE : rows;
 
   if (!data || data.length <= 1) return null;
 
@@ -65,13 +75,13 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }: Props) {
-  const { slug } = await params; // 👈 MUHIM
+  const { slug } = await params;
 
   const item = await getCase(slug);
 
-  if (!item) return <h1>Case not found</h1>;
+  if (!item) notFound();
 
   const nextCase = await getNextCase(slug);
 
-  return <CaseClient item={item} nextCase={nextCase} />;
+  return <CaseClient key={slug} item={item} nextCase={nextCase} />;
 }

@@ -1,4 +1,5 @@
-import GalleryClient from "./GalleryClient";
+import GalleryClient, { type GallerySectionWithItems } from "./GalleryClient";
+import fallback from "@/data/siteFallback.json";
 import { supabase } from "@/lib/supabase";
 import { unstable_cache } from "next/cache";
 
@@ -58,5 +59,8 @@ export const revalidate = 3600;
 
 export default async function GalleryPage() {
   const sectionsWithItems = await getCachedGallerySectionsWithItems();
-  return <GalleryClient sections={sectionsWithItems} />;
+  // Baza ulanmagan (masalan, .env.local'siz lokal ko'rik) holat uchun zaxira nusxa
+  const sections =
+    sectionsWithItems.length > 0 ? sectionsWithItems : (fallback.gallery as GallerySectionWithItems[]);
+  return <GalleryClient sections={sections} />;
 }

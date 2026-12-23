@@ -1,6 +1,7 @@
 import PortfolioClient from "./PortfolioClient";
 import { supabase } from "@/lib/supabase";
 import { unstable_cache } from "next/cache";
+import fallback from "@/data/siteFallback.json";
 
 type Props = {
   searchParams: Promise<{
@@ -69,6 +70,11 @@ export default async function PortfolioPage({ searchParams }: Props) {
     } catch (fallbackErr) {
       console.error("Fresh fetch fallback failed:", fallbackErr);
     }
+  }
+
+  // Baza ulanmagan (masalan, .env.local'siz lokal ko'rik) holat uchun zaxira nusxa
+  if (!items || items.length === 0) {
+    ({ categories, items } = fallback.portfolio);
   }
 
   return (

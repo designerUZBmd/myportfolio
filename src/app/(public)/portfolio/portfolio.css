@@ -1,0 +1,129 @@
+.works__word {
+  --fit: 0.277;
+  --tail: 0.03em;
+}
+
+.works__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3rem, 5vw, 6.5rem) var(--page-gutter);
+  padding: var(--page-gutter) var(--page-gutter) clamp(6rem, 11vw, 13rem);
+}
+
+.work {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.work--full {
+  grid-column: span 12;
+}
+
+.work--major {
+  grid-column: span 7;
+}
+
+.work--minor {
+  grid-column: span 5;
+}
+
+.work__frame {
+  height: 46vw;
+}
+
+.work--full .work__frame {
+  height: min(52vw, 100svh - 2 * var(--page-gutter));
+}
+
+.work__frame picture {
+  display: block;
+}
+
+.work__frame picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover: ko'z yana qisiladi, chetida loyiha rangi ko'rinadi */
+.work__frame .eye-reveal__media {
+  transition: inset 0.7s var(--out);
+}
+
+.work__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: clamp(0.8rem, 1.2vw, 1.5rem);
+}
+
+.work__title {
+  font-size: clamp(2.2rem, 4.6vw, 6rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.work__title {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.055em no-repeat;
+  transition: background-size 0.7s var(--out);
+}
+
+.work__meta {
+  flex-shrink: 0;
+  font-size: clamp(1rem, 1.25vw, 1.4rem);
+  font-weight: 500;
+}
+
+.works__empty {
+  grid-column: 1 / -1;
+  padding-block: 8vw;
+  font-size: clamp(1.8rem, 4vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+@media (hover: hover) {
+  .work:hover .eye-reveal__media {
+    inset: clamp(0.6rem, 1.1vw, 1.4rem);
+  }
+
+  .work:hover .work__title {
+    background-size: 100% 0.055em;
+  }
+}
+
+@media (max-width: 992px) {
+  .works__grid {
+    row-gap: 2.6rem;
+  }
+
+  .work--full,
+  .work--major,
+  .work--minor {
+    grid-column: 1 / -1;
+  }
+
+  .work__frame,
+  .work--full .work__frame {
+    height: 118vw;
+    max-height: 78svh;
+  }
+
+  .works__filters {
+    flex-wrap: wrap;
+  }
+
+  .works__filters > * {
+    flex: 1 1 50%;
+    min-height: 56px;
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.22);
+  }
+
+  .work__caption {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
