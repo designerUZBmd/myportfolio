@@ -14,6 +14,13 @@ const shot = (slug: string, name: string, alt: string): GalleryMedia => ({
 
 /** Saytning o'z uslubida tayyorlangan loyiha rasmlari, slug bo'yicha */
 const SETS: Record<string, ShotSet> = {
+  imperial: {
+    before: "w0fl1bmng7ichhhgqiwx",
+    shots: [
+      shot("imperial", "apartment", "Planshetdagi Imperial saytidan ko'tarilib chiqqan xonadonning 3D rejasi"),
+      shot("imperial", "floors", "Imperial saytining sahifalari bino qavatlaridek ustma-ust turibdi"),
+    ],
+  },
   workspace: {
     before: "lpzgvxmral4azn9nrglj",
     shots: [
