@@ -35,7 +35,8 @@ export default function HomeClient({
   const spare = fallback.settings;
   const portrait = s?.hero_image || spare.hero_image;
   const showcase = filled(s?.directions_marquee_images, spare.directions_marquee_images);
-  const projects = filled(initialProjects, fallback.projects);
+  // Bosh sahifada faqat oxirgi 4 ta loyiha, qolgani Portfolio sahifasida
+  const projects = filled(initialProjects, fallback.projects).slice(0, 4);
 
   return (
     <main className="home">

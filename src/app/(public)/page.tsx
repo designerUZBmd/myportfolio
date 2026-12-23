@@ -48,7 +48,7 @@ const getCachedHomeData = unstable_cache(
             )
             .eq("is_published", true)
             .order("created_at", { ascending: false })
-            .limit(6),
+            .limit(4),
         ]);
 
       const settings = (settingsRes.data as HomeSettings) || null;
