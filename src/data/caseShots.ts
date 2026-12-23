@@ -14,6 +14,14 @@ const shot = (slug: string, name: string, alt: string): GalleryMedia => ({
 
 /** Saytning o'z uslubida tayyorlangan loyiha rasmlari, slug bo'yicha */
 const SETS: Record<string, ShotSet> = {
+  workspace: {
+    before: "lpzgvxmral4azn9nrglj",
+    shots: [
+      shot("workspace", "laptop-in-hands", "Qo'lda ushlab turilgan noutbukda Workspace dashboard sahifasi"),
+      shot("workspace", "wall", "Zal devoridagi katta ekranda Workspace kalendari"),
+      shot("workspace", "task", "Noutbukda Workspace vazifa sahifasi"),
+    ],
+  },
   "motion-eld": {
     before: "n5jezsvdz1mxb05qmn0o",
     shots: [
