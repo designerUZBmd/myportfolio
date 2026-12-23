@@ -92,16 +92,22 @@
   transform: none;
 }
 
-/* Logotip balandlikka moslashganda o'ng ustun: tepada matn, pastda tugma */
+/* Logotip balandlikka moslashganda matn V yonidagi bo'sh joyda, tugma ustida turadi.
+   O'lchamlarni HomeStage dagi fitBio hisoblaydi. */
 .stage[data-split] .stage__bio {
-  /* Matnning bosh harfi V tepasi bilan bir chiziqda */
-  top: calc(var(--mark-top) - 0.28em);
-  left: var(--aside-left);
+  top: auto;
+  bottom: var(--bio-bottom);
+  left: auto;
   right: var(--page-gutter);
-  width: auto;
-  max-width: 34rem;
-  font-size: clamp(1.05rem, 1.2vw, 1.9rem);
-  line-height: 1.28;
+  width: var(--bio-width);
+  font-size: var(--bio-size);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.stage[data-split] .stage__bio p {
+  max-width: 15.2em;
+  text-wrap: balance;
 }
 
 .stage__enter {

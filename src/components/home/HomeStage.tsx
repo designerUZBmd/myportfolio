@@ -46,6 +46,33 @@ interface Layout {
 /** O'ng ustunning eng kichik eni; logotipgacha masofa sahifa chetidagi bilan teng */
 const ASIDE = 290;
 
+/** O'ng ustundagi matn: eni (em), logotip asosidan balandligi va V dan masofasi (px) */
+const BIO_EM = 15.2;
+const BIO_LIFT = 18;
+const BIO_CLEAR = 36;
+
+/**
+ * Matn V ning qiya cheti ochgan bo'sh joyga o'tiradi.
+ * V ga tegmaydigan eng katta shrift tanlanadi.
+ */
+function fitBio(bio: HTMLElement, { width, height, gutter, scale, baseline }: Layout) {
+  const aside = width - gutter * 2 - MARK.width * scale;
+  const column = aside - gutter;
+  const slope = (MARK.v.width - MARK.v.foot) / MARK.v.height;
+  const largest = Math.round(clamp(Math.min(width * 0.0175, height * 0.036), 18, 44));
+  bio.style.setProperty("--bio-bottom", `${height - baseline + BIO_LIFT}px`);
+  for (let size = largest; size >= 16; size--) {
+    // Ustun keng bo'lsa matn tugmaning chap chetidan boshlanadi
+    const box = Math.max(size * BIO_EM, column);
+    bio.style.setProperty("--bio-size", `${size}px`);
+    bio.style.setProperty("--bio-width", `${box}px`);
+    const overlap = box - aside + BIO_CLEAR;
+    const top = bio.offsetHeight + BIO_LIFT;
+    if (box <= column || overlap <= slope * (MARK.v.height * scale - top)) return;
+  }
+  bio.style.setProperty("--bio-width", `${column}px`);
+}
+
 /**
  * Harflar logotipdagi oralig'ida turadi, pastki panel esa aynan logotip enida.
  * Ekran past bo'lsa logotip balandlikka moslashadi va o'ngdagi joy matnga beriladi.
@@ -153,14 +180,18 @@ export default function HomeStage({
         bioEl.offsetTop + bioEl.offsetHeight
       );
       root.toggleAttribute("data-split", layout.split);
+      if (layout.split) fitBio(bioEl, layout);
       const mark = MARK.width * layout.scale;
       html.style.setProperty("--mark-width", `${layout.split ? mark : width - layout.gutter * 2}px`);
       html.toggleAttribute("data-split", layout.split);
       html.style.setProperty("--aside-left", `${layout.gutter * 2 + mark}px`);
-      root.style.setProperty("--mark-top", `${layout.v[1]}px`);
       renderer?.resize(width, height, Math.min(window.devicePixelRatio || 1, width > 992 ? 1.75 : 2));
     };
     measure();
+    // Shrift yuklangach matn eni o'zgaradi
+    document.fonts.ready.then(() => {
+      if (!disposed && layout.split) fitBio(bioEl, layout);
+    });
 
     const blink = (next?: number) => {
       if (blinking) return;
