@@ -2,6 +2,7 @@ import HomeClient from "./HomeClient";
 import { supabase } from "@/lib/supabase";
 import { unstable_cache } from "next/cache";
 import { phoneCoverOf } from "@/data/covers";
+import { homeSlugs } from "@/data/homeOrder";
 import { getContacts } from "@/lib/siteContent";
 import { HomeSettings } from "@/types/database";
 import type { HomeBrand, HomeDirection, HomeProject } from "@/components/home/types";
@@ -47,8 +48,7 @@ const getCachedHomeData = unstable_cache(
             `
             )
             .eq("is_published", true)
-            .order("created_at", { ascending: false })
-            .limit(4),
+            .order("created_at", { ascending: false }),
         ]);
 
       const settings = (settingsRes.data as HomeSettings) || null;
@@ -59,7 +59,11 @@ const getCachedHomeData = unstable_cache(
         logo_url: b.logo_url || "",
       }));
 
-      const projects: HomeProject[] = (portfolioRes.data || []).map(
+      const cases = portfolioRes.data || [];
+      const chosen = homeSlugs(cases.map((item) => item.slug)).flatMap(
+        (slug) => cases.find((item) => item.slug === slug) ?? []
+      );
+      const projects: HomeProject[] = chosen.map(
         (item) => {
           const rawCat = item.categories;
           const cat = Array.isArray(rawCat)
@@ -86,7 +90,7 @@ const getCachedHomeData = unstable_cache(
       return { settings: null, directions: [], brands: [], projects: [] };
     }
   },
-  ["home_page_full_data_cache"],
+  ["home_page_full_data_cache_v2"],
   { revalidate: 3600, tags: ["home"] }
 );
 
