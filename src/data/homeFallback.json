@@ -1,0 +1,186 @@
+{
+  "settings": {
+    "hero_label": "SALOM /",
+    "hero_image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1788853000/soig592os0vciwwgqsem.jpg",
+    "hero_bio": "Men web, UI/UX va product dizayn bilan shug‘ullanaman. Qiziq loyiha ustida ishlash, uni chiroyli va tushunarli qilish, dizaynda tasavvur qilgan narsalarimni o‘zim qurib ko‘rishni yoqtiraman.",
+    "process_text": "Yaxshi dizaynni faqat chiroyli ko‘rinishi bilan baholamayman. U tushunarli, qulay va kerakli joyda o‘z vazifasini yaxshi bajarishi men uchun muhim.",
+    "process_images": [
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789032070/n09l2fqtzchw5lvr8mv8.webp",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789031497/obuj5cizsj0twm6yff1d.webp",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789102134/twzzsy64colscqnmpjoi.jpg"
+    ],
+    "portfolio_btn_title": "Barcha loyihalar",
+    "directions_marquee_images": [
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1788853266/intiquv87trjjekw1cjl.png",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1788853271/gam9ojbw7wi9js6kjvhk.png",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1788853276/hq37bbr9jgts3kjnvwyf.png",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789102807/vjsftvdqikn29pook9p1.jpg",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789102856/dpv3lrt7vfaivin3kscs.png",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789102937/xhjpcld4ka5qkgyx8wdb.webp",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789103245/m3dhfwthywn9cnylx9ae.webp",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789103530/uqpnyjzym4cpv7opc9n2.webp",
+      "https://res.cloudinary.com/du4c1llzs/image/upload/v1789103797/mvaocl4vfpos5vxxu0j2.jpg"
+    ],
+    "directions_statement": "Web, UI/UX va product dizayn — asosiy yo‘nalishlarim. 3D, motion va development esa ishlarimni to‘ldirib, g‘oyalarimni yanada kengroq ko‘rsatishga yordam beradi.",
+    "directions_label": "ASOSIY YO‘NALISHLAR /",
+    "brands_label": "MEN ISHLAGAN BRENDLAR /",
+    "footer_label": "Xullas /",
+    "footer_statement": "Menga qiziq ish ustida ishlash, yangi narsalarni o‘rganish va o‘ylaganimni imkon qadar yaxshi chiqarish yoqadi. Qanday vosita kerak bo‘lsa, shuni ishlataman"
+  },
+  "projects": [
+    {
+      "id": "1eadb6b3-4487-4370-aeb0-b99a6db31d39",
+      "title": "Workspace",
+      "category": "UX/UI & Product",
+      "year": "2026",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789646947/ztu4quuycc6e4t29bk4y.webp",
+      "href": "/portfolio/uxui-product/workspace"
+    },
+    {
+      "id": "dff80f86-4068-4f8e-ab8e-851eae5d51df",
+      "title": "Motion ELD",
+      "category": "Web & Creative Development",
+      "year": "2026",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552912/zfrg2qjat5dqubvaxmgw.png",
+      "href": "/portfolio/web-creative/motion-eld"
+    },
+    {
+      "id": "ca83bb00-5a7a-45b1-bda7-dc56d40a9ff9",
+      "title": "Kervanyol",
+      "category": "UX/UI & Product",
+      "year": "2020",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789472340/sqliiahxkuo8hxq1wl8b.jpg",
+      "href": "/portfolio/uxui-product/kervanyol"
+    },
+    {
+      "id": "7697d22f-5166-4423-a64f-7fd8a2b169ae",
+      "title": "NRG PARK",
+      "category": "Web & Creative Development",
+      "year": "2022",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789471736/uafiwm44lx0r2winwl0r.webp",
+      "href": "/portfolio/web-creative/nrg-park"
+    },
+    {
+      "id": "b02dbb3f-20ca-482e-9197-12d97817c19b",
+      "title": "Imperial",
+      "category": "Web & Creative Development",
+      "year": "2023",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789462047/zyvnmaz4o7m65scet7db.webp",
+      "href": "/portfolio/web-creative/imperial"
+    },
+    {
+      "id": "94497414-c34e-4994-855d-fdb0834de5c6",
+      "title": "NTP Freight",
+      "category": "UX/UI & Product",
+      "year": "2023",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374160/kpqlrg4xm5bzg5mdaevm.webp",
+      "href": "/portfolio/uxui-product/ntp-freight"
+    }
+  ],
+  "directions": [
+    {
+      "id": "51723f5d-8113-41a5-8580-70f2198297d4",
+      "number": "01",
+      "title": "UX/UI & Product",
+      "description": "Interfeys, user flow, product experience.",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789128347/mxeyanm7asizepm2tdvq.jpg",
+      "order": 1,
+      "is_active": true
+    },
+    {
+      "id": "a70c872f-6c4c-444e-97f0-83c3b72327a9",
+      "number": "02",
+      "title": "Web & Creative Development",
+      "description": "Web dizayn, interaction, animation va dizaynni kod orqali amalga oshirish.",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789129197/nbwhdzevmecqibvm8vhz.jpg",
+      "order": 2,
+      "is_active": true
+    },
+    {
+      "id": "f3eaf5d4-b0de-4455-876e-f51c15433155",
+      "number": "03",
+      "title": "3D & Motion",
+      "description": "3D visualization, animation, motion graphics.",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789130289/pr94tfhrvn0kjbgvcg4u.jpg",
+      "order": 3,
+      "is_active": true
+    },
+    {
+      "id": "d09f2367-8fde-43b2-8b34-b4d39b538b1c",
+      "number": "04",
+      "title": "Visual & Brand",
+      "description": "Graphic design, visual identity, branding.",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789130976/dnjcofaoslujr4vrqxds.jpg",
+      "order": 4,
+      "is_active": true
+    }
+  ],
+  "brands": [
+    {
+      "id": "c053c88d-287c-40d4-8844-6e884dc2d543",
+      "name": "NEWPORT",
+      "height": 280,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789369440/ejwn76y55dtqzipvvp9k.png"
+    },
+    {
+      "id": "4f8ad094-97f6-45c6-b94a-b29b06f0d8c7",
+      "name": "SAFEEDS",
+      "height": 190,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789369502/pprtsjpyiai5eb3volga.png"
+    },
+    {
+      "id": "f6819c19-4b26-48ca-bf69-6522aaeb4576",
+      "name": "XO AUTO TRANSPORT",
+      "height": 330,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789369720/nbitaubjkvk0zf3d7vbp.png"
+    },
+    {
+      "id": "61181a64-7e9f-4923-b49b-0f6ade50a3cb",
+      "name": "SUON",
+      "height": 220,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789369849/ronz57surinpnbsp0ow6.png"
+    },
+    {
+      "id": "27cfb82f-de79-4d78-91a1-ea104d4772f0",
+      "name": "UNITY ELD",
+      "height": 300,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789369922/uyek1yaxw93gv6jonxpt.png"
+    },
+    {
+      "id": "90356336-6d98-4c4d-a491-0536ffa6b3f4",
+      "name": "HAQ FINANCE",
+      "height": 170,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789370015/mch2dgclakftic5vunfv.png"
+    },
+    {
+      "id": "86719957-80ec-4181-ae9b-ed84a92ceb82",
+      "name": "NTP FREIGHT",
+      "height": 270,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789370125/xzumxidctnz4xzcig5od.png"
+    },
+    {
+      "id": "09af4e85-81b0-4fe8-ab64-50d3cba8c557",
+      "name": "IAU",
+      "height": 200,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789370234/qxp3pfpkd1ucb6xbdfgu.png"
+    },
+    {
+      "id": "9216d3d0-10a5-4dae-800a-2b1387a2dbc8",
+      "name": "KDB Bank Uzbekistan",
+      "height": 310,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789370332/nhplveb7qoxr8ykjsh55.png"
+    },
+    {
+      "id": "dae3faa1-0d13-44aa-b996-f7793a2d0f41",
+      "name": "IMPERIAL",
+      "height": 180,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789370426/yxwwfndgbk5pmeytfsoh.png"
+    },
+    {
+      "id": "286d2e51-89a4-4187-a929-cd613688ec71",
+      "name": "NRG PARK",
+      "height": 310,
+      "logo_url": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789370550/e7x0re7issxfcadejcev.png"
+    }
+  ]
+}

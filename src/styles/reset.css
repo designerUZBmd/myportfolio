@@ -37,6 +37,7 @@ body {
   background-color: #ffffff;
   min-height: 100vh;
   position: relative;
+  overflow-x: clip; /* hidden bo'lsa position: sticky ishlamaydi */
 }
 
 /* Prevent accidental text selection & tap flash on interactive elements */

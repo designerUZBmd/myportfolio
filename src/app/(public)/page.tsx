@@ -2,9 +2,7 @@ import HomeClient from "./HomeClient";
 import { supabase } from "@/lib/supabase";
 import { unstable_cache } from "next/cache";
 import { HomeSettings } from "@/types/database";
-import { ProjectItemData } from "@/components/portfolio/ProjectList";
-import { DirectionItemData } from "@/components/portfolio/DirectionsSection";
-import { ClientCardData } from "@/components/portfolio/ClientsMarquee";
+import type { HomeBrand, HomeDirection, HomeProject } from "@/components/home/types";
 
 // ISR: Cache pre-rendered static HTML at CDN edge for 1 hour; purged instantly via revalidatePath("/")
 export const revalidate = 3600;
@@ -26,7 +24,7 @@ const getCachedHomeData = unstable_cache(
             .order("order", { ascending: true }),
           supabase
             .from("brands")
-            .select("id, name, logo_url, height, order, is_active")
+            .select("id, name, logo_url, order, is_active")
             .eq("is_active", true)
             .order("order", { ascending: true }),
           supabase
@@ -51,15 +49,14 @@ const getCachedHomeData = unstable_cache(
         ]);
 
       const settings = (settingsRes.data as HomeSettings) || null;
-      const directions = (directionsRes.data as DirectionItemData[]) || [];
-      const brands: ClientCardData[] = (brandsRes.data || []).map((b) => ({
+      const directions = (directionsRes.data as HomeDirection[]) || [];
+      const brands: HomeBrand[] = (brandsRes.data || []).map((b) => ({
         id: b.id,
         name: b.name,
-        height: b.height || 240,
         logo_url: b.logo_url || "",
       }));
 
-      const projects: ProjectItemData[] = (portfolioRes.data || []).map(
+      const projects: HomeProject[] = (portfolioRes.data || []).map(
         (item) => {
           const rawCat = item.categories;
           const cat = Array.isArray(rawCat)
@@ -97,7 +94,7 @@ export default async function Home() {
       initialSettings={settings}
       initialProjects={projects}
       initialDirections={directions}
-      initialClients={brands}
+      initialBrands={brands}
     />
   );
 }

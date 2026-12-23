@@ -170,3 +170,124 @@
   }
 }
 
+
+/* ==========================================================================
+   Bosh sahifa: pastki panel logotipdagi "asos" chizig'i bo'lib xizmat qiladi.
+   Hero'da to'liq kenglikda, scroll boshlangach ixcham holatga o'tadi.
+   ========================================================================== */
+body:has(.stage) .navbar__top {
+  mix-blend-mode: normal;
+  --nav-ink: #0b0d12;
+}
+
+@media (min-width: 993px) {
+  body:has(.stage) .navbar__top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  body:has(.stage) .navbar__label--desktop-right {
+    text-align: right;
+  }
+
+  body:has(.stage) .navbar__mobile-labels {
+    display: none;
+  }
+}
+
+html[data-nav-top="dark"] body:has(.stage) .navbar__top {
+  --nav-ink: #ffffff;
+}
+
+body:has(.stage) .navbar__label {
+  color: var(--nav-ink);
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-family: HelveticaNeue, sans-serif;
+  transition: color 0.35s ease;
+}
+
+body:has(.stage) .navbar__top svg path {
+  fill: var(--nav-ink) !important;
+  transition: fill 0.35s ease;
+}
+
+body:has(.stage) .navbar__bottom {
+  --bar-bg: #0b0d12;
+  --bar-ink: #ffffff;
+  height: 76px;
+  padding-block: 0;
+  overflow: hidden;
+  width: calc(100% - 2 * var(--page-gutter));
+  background: color-mix(in srgb, var(--bar-bg) 14%, transparent);
+  color: var(--bar-ink);
+  font-family: HelveticaNeue, sans-serif;
+  transition: width 0.8s cubic-bezier(0.76, 0, 0.18, 1), height 0.8s cubic-bezier(0.76, 0, 0.18, 1),
+    color 0.35s ease, transform 0.6s cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+body:has(.stage) .navbar__bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bar-bg);
+  transform: scaleX(var(--nav-load, 0));
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.3, 0, 0.1, 1), background-color 0.35s ease;
+}
+
+body:has(.stage) .navbar__bottom > * {
+  position: relative;
+  transition: opacity 0.6s ease;
+}
+
+html:not([data-nav-ready]) body:has(.stage) .navbar__bottom > * {
+  opacity: 0;
+}
+
+html[data-nav-compact] body:has(.stage) .navbar__bottom {
+  width: min(27rem, calc(100% - 2 * var(--page-gutter)));
+  height: 58px;
+}
+
+html[data-nav-compact][data-nav-bar="dark"] body:has(.stage) .navbar__bottom {
+  --bar-bg: #ffffff;
+  --bar-ink: #0b0d12;
+}
+
+body:has(.stage) .navbar__top > * {
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-nav-compact] body:has(.stage) .navbar__label {
+  opacity: 0;
+}
+
+html[data-nav-away] body:has(.stage) .navbar__logo {
+  opacity: 0;
+  transform: translateY(-150%);
+}
+
+html[data-nav-hidden] body:has(.stage) .navbar__bottom {
+  transform: translateY(calc(100% + 2 * var(--page-gutter)));
+}
+
+body:has(.stage) .navbar__ov svg path {
+  fill: currentColor;
+}
+
+body:has(.stage) .navbar__links {
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+@media (max-width: 992px) {
+  body:has(.stage) .navbar__bottom,
+  html[data-nav-compact] body:has(.stage) .navbar__bottom {
+    height: 60px;
+    width: calc(100% - 2 * var(--page-gutter));
+    padding-block: 0;
+    background: color-mix(in srgb, var(--bar-bg) 14%, transparent);
+  }
+}

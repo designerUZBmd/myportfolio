@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setLenis } from "@/lib/smoothScroll";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -27,6 +28,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       touchMultiplier: 1.5,
     });
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     const onScroll = () => {
       ScrollTrigger.update();
@@ -43,6 +45,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.off("scroll", onScroll);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
+      setLenis(null);
       lenisRef.current = null;
     };
   }, []);
