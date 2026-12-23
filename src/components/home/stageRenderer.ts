@@ -27,6 +27,7 @@ uniform vec2 uSizeA;
 uniform vec2 uSizeB;
 uniform vec4 uBox;       // A rasmi qoplaydigan to'rtburchak: markaz, o'lcham
 uniform float uFocusA;   // A rasmining vertikal markazi
+uniform float uFocusB;
 uniform float uDriftA;
 uniform float uDriftB;
 
@@ -142,7 +143,7 @@ void main() {
     vec3 next = uFlatColor;
     if (uFlatB < 0.5) {
       float open = smoothstep(0.0, 1.0, uRing.z / length(uRes));
-      next = lens(uTexB, p, uRing.xy, r, 0.19 * (1.0 - open), vec4(uRes * 0.5, uRes), uSizeB, vec2(uDriftB, 0.5));
+      next = lens(uTexB, p, uRing.xy, r, 0.19 * (1.0 - open), vec4(uRes * 0.5, uRes), uSizeB, vec2(uDriftB, uFocusB));
       next = mix(next, INK, shade);
     }
     // Halqa ortidagi rasm biroz qorayadi
@@ -158,7 +159,7 @@ void main() {
 
 const UNIFORMS = [
   "uRes", "uDpr", "uTime", "uO", "uV", "uEye", "uLook", "uBaseline", "uZoom",
-  "uTexA", "uTexB", "uSizeA", "uSizeB", "uBox", "uFocusA", "uDriftA", "uDriftB",
+  "uTexA", "uTexB", "uSizeA", "uSizeB", "uBox", "uFocusA", "uFocusB", "uDriftA", "uDriftB",
   "uRing", "uBand", "uBandColor", "uFlatB", "uFlatColor", "uScrim",
 ] as const;
 
@@ -182,6 +183,7 @@ export interface StageFrame {
   b: number;
   box: [number, number, number, number];
   focusA: number;
+  focusB: number;
   driftA: number;
   driftB: number;
   ring: [number, number, number, number];
@@ -309,6 +311,7 @@ export class StageRenderer {
     gl.uniform2f(loc.uSizeB, b.width, b.height);
     gl.uniform4f(loc.uBox, ...f.box);
     gl.uniform1f(loc.uFocusA, f.focusA);
+    gl.uniform1f(loc.uFocusB, f.focusB);
     gl.uniform1f(loc.uDriftA, f.driftA);
     gl.uniform1f(loc.uDriftB, f.driftB);
     gl.uniform4f(loc.uRing, ...f.ring);

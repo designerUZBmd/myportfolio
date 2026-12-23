@@ -217,9 +217,9 @@ body:has(.stage) .navbar__bottom {
   --bar-bg: #0b0d12;
   --bar-ink: #ffffff;
   height: 76px;
-  padding-block: 0;
+  padding: 0;
   overflow: hidden;
-  width: calc(100% - 2 * var(--page-gutter));
+  width: var(--mark-width, calc(100% - 2 * var(--page-gutter)));
   background: color-mix(in srgb, var(--bar-bg) 14%, transparent);
   color: var(--bar-ink);
   font-family: HelveticaNeue, sans-serif;
@@ -247,7 +247,7 @@ html:not([data-nav-ready]) body:has(.stage) .navbar__bottom > * {
 }
 
 html[data-nav-compact] body:has(.stage) .navbar__bottom {
-  width: min(27rem, calc(100% - 2 * var(--page-gutter)));
+  width: min(29rem, calc(100% - 2 * var(--page-gutter)));
   height: 58px;
 }
 
@@ -277,9 +277,98 @@ body:has(.stage) .navbar__ov svg path {
   fill: currentColor;
 }
 
+/* Keng holatda panel teng bo'lakli katta tugmalar qatori, ixcham holatda oddiy menyu */
 body:has(.stage) .navbar__links {
+  align-self: stretch;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
   font-weight: 500;
-  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+  letter-spacing: -0.02em;
+}
+
+body:has(.stage) .navbar__links > * {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 1;
+  transform: none;
+  transition: background-color 0.3s ease, color 0.3s ease, padding 0.8s cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+@media (min-width: 993px) {
+  body:has(.stage) .navbar__ov {
+    width: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: width 0.8s cubic-bezier(0.76, 0, 0.18, 1), margin 0.8s cubic-bezier(0.76, 0, 0.18, 1), opacity 0.4s ease;
+  }
+
+  body:has(.stage) .navbar__links {
+    font-size: clamp(1.15rem, 1.6vw, 1.75rem);
+    transition: font-size 0.8s cubic-bezier(0.76, 0, 0.18, 1), opacity 0.6s ease;
+  }
+
+  body:has(.stage) .navbar__links > * {
+    padding-inline: clamp(1rem, 1.4vw, 1.7rem);
+    box-shadow: inset 1px 0 0 color-mix(in srgb, var(--bar-ink) 22%, transparent);
+  }
+
+  body:has(.stage) .navbar__links > :first-child {
+    box-shadow: none;
+  }
+
+  body:has(.stage) .navbar__links > *::after {
+    content: "";
+    flex: none;
+    width: 0.62em;
+    height: 0.62em;
+    background: currentColor;
+    clip-path: polygon(12% 0, 100% 0, 100% 88%, 82% 88%, 82% 31%, 13% 100%, 0 87%, 69% 18%, 12% 18%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s ease, opacity 0.3s ease;
+  }
+
+  body:has(.stage) .navbar__links > *:hover {
+    opacity: 1;
+    transform: none;
+    background: #82d9ff;
+    color: #0b0d12;
+  }
+
+  body:has(.stage) .navbar__links > *:hover::after {
+    transform: translate(3px, -3px);
+  }
+
+  html[data-nav-compact] body:has(.stage) .navbar__ov {
+    width: 36px;
+    margin: 0 0.6rem 0 1.2rem;
+    opacity: 1;
+  }
+
+  /* Ixcham panelda OV belgisi bor, tepadagi logotip rasmlarga xalaqit bermasin */
+  html[data-nav-compact] body:has(.stage) .navbar__logo {
+    opacity: 0;
+    transform: translateY(-150%);
+    pointer-events: none;
+  }
+
+  html[data-nav-compact] body:has(.stage) .navbar__links {
+    font-size: 1.05rem;
+  }
+
+  html[data-nav-compact] body:has(.stage) .navbar__links > * {
+    justify-content: center;
+    padding-inline: 0.4rem;
+    box-shadow: none;
+  }
+
+  html[data-nav-compact] body:has(.stage) .navbar__links > *::after {
+    width: 0;
+    opacity: 0;
+  }
 }
 
 @media (max-width: 992px) {
@@ -287,7 +376,16 @@ body:has(.stage) .navbar__links {
   html[data-nav-compact] body:has(.stage) .navbar__bottom {
     height: 60px;
     width: calc(100% - 2 * var(--page-gutter));
-    padding-block: 0;
+    padding: 0 0.4rem;
     background: color-mix(in srgb, var(--bar-bg) 14%, transparent);
+  }
+
+  body:has(.stage) .navbar__links {
+    font-size: clamp(0.95rem, 3.9vw, 1.15rem);
+  }
+
+  body:has(.stage) .navbar__links > * {
+    justify-content: center;
+    padding: 0;
   }
 }

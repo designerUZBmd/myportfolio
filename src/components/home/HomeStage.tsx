@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useNavigation } from "@/hooks/useNavigation";
 import { sizedImage } from "@/lib/imageUrl";
 import { scrollToY } from "@/lib/smoothScroll";
+import { coverOf } from "@/data/covers";
 import { MARK } from "./mark";
 import { StageRenderer, StageFrame } from "./stageRenderer";
 import type { HomeProject } from "./types";
@@ -15,6 +16,9 @@ const ZOOM = 1.35;
 const HOLD = 0.6;
 const SWAP = 0.75;
 const STEP = HOLD + SWAP;
+
+/** Gorizontal muqovalarning tomonlar nisbati */
+const COVER_ASPECT = 1.6;
 
 const PAPER: [number, number, number] = [0.957, 0.965, 0.961];
 const BANDS: [number, number, number][] = [
@@ -34,21 +38,42 @@ interface Layout {
   o: [number, number];
   v: [number, number];
   baseline: number;
+  gutter: number;
+  /** split: logotip chapda, matn uning o'ng ustunida */
+  split: boolean;
 }
 
+/** O'ng ustunning eng kichik eni va logotipgacha masofa */
+const ASIDE = 270;
+const ASIDE_GAP = 32;
+
+/**
+ * Harflar logotipdagi oralig'ida turadi, pastki panel esa aynan logotip enida.
+ * Ekran past bo'lsa logotip balandlikka moslashadi va o'ngdagi joy matnga beriladi.
+ */
 function computeLayout(width: number, height: number, visible: number, bioBottom: number): Layout {
   const gutter = clamp(width * 0.025, 18, 56);
   const mobile = width <= 992;
   const bar = mobile ? 60 : 76;
   const gap = mobile ? 8 : 10;
   const baseline = visible - gutter - bar - gap;
-  const room = baseline - bioBottom - (mobile ? 18 : 28);
+  const room = baseline - bioBottom - 18;
   const inner = width - gutter * 2;
   const stacked = width < height * 0.8;
 
-  const scale = stacked
-    ? Math.min(inner / MARK.v.width, (room - gap) / (MARK.letterHeight * 2))
-    : Math.min((inner - gap) / (MARK.v.width * 2), room / MARK.letterHeight);
+  let scale: number;
+  let split = false;
+  if (stacked) {
+    scale = Math.min(inner / MARK.v.width, (room - gap) / (MARK.letterHeight * 2));
+  } else {
+    const full = inner / MARK.width;
+    scale = Math.min(full, room / MARK.letterHeight);
+    // Bir oz yetmasa V o'ng chetga suriladi, ko'proq bo'lsa o'ng ustun ochiladi
+    split = !mobile && inner - scale * MARK.width > 90;
+    if (split) {
+      scale = Math.min((inner - ASIDE - ASIDE_GAP) / MARK.width, (baseline - gutter - 52) / MARK.letterHeight);
+    }
+  }
 
   const vTop = baseline - MARK.v.height * scale;
   const oBottom = stacked ? vTop - gap : baseline;
@@ -57,20 +82,22 @@ function computeLayout(width: number, height: number, visible: number, bioBottom
     height,
     scale,
     baseline,
+    gutter,
+    split,
     o: [gutter + MARK.o.rx * scale, oBottom - MARK.o.ry * scale],
-    v: [width - gutter - MARK.v.width * scale, vTop],
+    v: [split ? gutter + MARK.v.x * scale : width - gutter - MARK.v.width * scale, vTop],
   };
 }
 
 export default function HomeStage({
   projects,
   bio,
-  glimpses,
+  portrait,
 }: {
   projects: HomeProject[];
   bio: string;
-  /** Hero'da ko'z ichida almashadigan rasmlar (portret va 3D ishlar) */
-  glimpses: string[];
+  /** Ko'z ichida birinchi ko'rinadi, keyin loyihalar bilan almashadi */
+  portrait: string;
 }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -91,6 +118,14 @@ export default function HomeStage({
     const html = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const renderer = StageRenderer.create(surface);
+    const covers = projects.map(coverOf);
+    const shadeOf = (i: number) => (covers[i] ? 0.5 : 0.82);
+    // Keng ekranda muqova past-balanddan kesiladi: ekranlar turgan yuqori qismi qolsin
+    const focusOf = (i: number) => {
+      if (!covers[i]) return 0.5;
+      const shown = Math.min(1, COVER_ASPECT / (layout.width / layout.height));
+      return 0.5 - ((1 - shown) / 2) * 0.8;
+    };
     let disposed = false;
 
     const state = { riseO: 0, riseV: 0, open: 0, eye: count };
@@ -110,12 +145,18 @@ export default function HomeStage({
       if (width === lastWidth && Math.abs(window.innerHeight - lastHeight) < 130 && layout) return;
       lastWidth = width;
       lastHeight = window.innerHeight;
+      // Matn balandligi logotip ustidagi holatida o'lchanadi
+      delete root.dataset.split;
       layout = computeLayout(
         width,
         height,
         Math.min(window.innerHeight, height),
         bioEl.offsetTop + bioEl.offsetHeight
       );
+      root.toggleAttribute("data-split", layout.split);
+      const mark = MARK.width * layout.scale;
+      html.style.setProperty("--mark-width", `${layout.split ? mark : width - layout.gutter * 2}px`);
+      root.style.setProperty("--mark-top", `${layout.baseline - MARK.letterHeight * layout.scale}px`);
       renderer?.resize(width, height, Math.min(window.devicePixelRatio || 1, width > 992 ? 1.75 : 2));
     };
     measure();
@@ -132,11 +173,10 @@ export default function HomeStage({
         .to(state, { open: 1, duration: 0.42, ease: "power3.out" });
     };
 
-    // Faqat yuklanib bo'lgan rasmlar orasida aylanadi
+    // Portret va loyihalar navbat bilan, faqat yuklanib bo'lganlari
     const upcoming = () => {
-      const from = Math.max(0, state.eye - count);
-      for (let i = 1; i <= glimpses.length; i++) {
-        const slot = count + ((from + i) % glimpses.length);
+      for (let i = 1; i <= count; i++) {
+        const slot = (state.eye + i) % (count + 1);
         if (loaded.has(slot)) return slot;
       }
       return state.eye;
@@ -161,6 +201,11 @@ export default function HomeStage({
     // Yuklanish: pastki chiziq haqiqiy progress bilan to'ladi
     let blinkTimer: ReturnType<typeof setInterval> | undefined;
     if (renderer) {
+      const tall = window.innerWidth < window.innerHeight * 0.8;
+      const source = (p: HomeProject) => {
+        const cover = coverOf(p);
+        return cover ? (tall ? cover.tall : cover.wide) : p.image;
+      };
       const size = window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5) > 1300 ? 2000 : 1280;
       let done = 0;
       const load = (slot: number, url: string, width: number) =>
@@ -170,8 +215,8 @@ export default function HomeStage({
           .catch(() => console.warn("Rasm yuklanmadi:", url));
       // Birinchi ko'rinadiganlar: portret va dastlabki ikki loyiha
       const first = [
-        load(count, glimpses[0], 1000),
-        ...projects.slice(0, 2).map((p, i) => load(i, p.image, size)),
+        load(count, portrait, 1000),
+        ...projects.slice(0, 2).map((p, i) => load(i, source(p), size)),
       ].map((job) =>
         job.then(() => {
           done += 1;
@@ -181,8 +226,7 @@ export default function HomeStage({
       const patience = new Promise((resolve) => setTimeout(resolve, 6000));
       Promise.race([Promise.all(first), patience]).then(() => {
         if (disposed) return;
-        projects.slice(2).forEach((p, i) => load(i + 2, p.image, size));
-        glimpses.slice(1).forEach((url, i) => load(count + 1 + i, url, 1000));
+        projects.slice(2).forEach((p, i) => load(i + 2, source(p), size));
         html.style.setProperty("--nav-load", "1");
         reveal();
       });
@@ -278,7 +322,8 @@ export default function HomeStage({
           mix(boxO, height, eased),
         ],
         // Portretda yuz ko'z markaziga tushishi kerak
-        focusA: z < 1 && state.eye === count ? 0.3 : 0.5,
+        focusA: z < 1 && state.eye === count ? 0.3 : mix(0.5, focusOf(index), eased),
+        focusB: focusOf(index + 1),
         driftA: z < 1 ? 0.12 * (1 - eased) : clamp(local / STEP) * 0.08,
         driftB: 0.16 * (1 - swap),
         ring: [
@@ -288,10 +333,12 @@ export default function HomeStage({
           MARK.eye.angle - (1 - swap) * 1.9,
         ],
         band: Math.sin(Math.PI * Math.min(1, swap * 1.02)) * Math.min(width, height) * 0.13,
-        bandColor: BANDS[index % BANDS.length],
+        bandColor: (!last && covers[index + 1]?.accent) || BANDS[index % BANDS.length],
         flatB: last,
         flatColor: PAPER,
-        scrim: 0.82 * clamp((z - 0.8) / 0.2),
+        // Render muqovalar pastida bo'sh joy bor, oddiy suratga esa quyuqroq soya kerak
+        scrim:
+          mix(shadeOf(index), last ? shadeOf(index) : shadeOf(index + 1), swap) * clamp((z - 0.8) / 0.2),
       };
       renderer?.render(frame);
 
@@ -323,10 +370,11 @@ export default function HomeStage({
       window.removeEventListener("resize", measure);
       surface.removeEventListener("click", onClick);
       html.removeAttribute("data-nav-compact");
+      html.style.removeProperty("--mark-width");
       html.dataset.navReady = "";
       renderer?.dispose();
     };
-  }, [projects, glimpses, count, total]);
+  }, [projects, portrait, count, total]);
 
   const jumpTo = (i: number) => {
     const root = section.current;
@@ -350,13 +398,20 @@ export default function HomeStage({
         {fallback &&
           projects.map((p, i) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.id} className="stage__still" data-on={i === active || undefined} src={sizedImage(p.image, 1600)} alt="" />
+            <img key={p.id} className="stage__still" data-on={i === active || undefined} src={sizedImage(coverOf(p)?.wide ?? p.image, 1600)} alt="" />
           ))}
 
         <div ref={bioRef} className="stage__bio">
           <h1 className="sr-only">Muhammad Obloqulov, digital designer va creative developer</h1>
           <p>{bio}</p>
         </div>
+
+        <button type="button" className="stage__enter" onClick={() => jumpTo(0)}>
+          <span>Loyihalarni ko‘rish</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v17M5 13l7 7 7-7" />
+          </svg>
+        </button>
 
         <div className="stage__projects" data-on={active >= 0 || undefined}>
           {projects.map((p, i) => (

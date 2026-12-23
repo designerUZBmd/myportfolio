@@ -72,7 +72,7 @@
   position: absolute;
   top: calc(var(--page-gutter) + 2.6rem);
   left: var(--page-gutter);
-  width: min(44rem, 62vw);
+  width: min(52rem, 66vw);
   font-size: clamp(1rem, 1.35vw, 1.6rem);
   font-weight: 500;
   line-height: 1.22;
@@ -90,6 +90,62 @@
 .stage[data-ready] .stage__bio p {
   clip-path: inset(0 0 -10% 0);
   transform: none;
+}
+
+/* Logotip balandlikka moslashganda o'ng ustun: tepada matn, pastda tugma */
+.stage[data-split] .stage__bio {
+  top: calc(var(--mark-top) - 0.3em);
+  left: calc(var(--page-gutter) + var(--mark-width) + 32px);
+  right: var(--page-gutter);
+  width: auto;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.25vw, 1.5rem);
+  line-height: 1.28;
+}
+
+.stage__enter {
+  position: absolute;
+  left: calc(var(--page-gutter) + var(--mark-width, 0px) + 10px);
+  right: var(--page-gutter);
+  top: calc(100svh - var(--page-gutter) - 76px);
+  height: 76px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.4rem;
+  border: 0;
+  background: var(--flame);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.05rem, 1.25vw, 1.4rem);
+  font-weight: 500;
+  cursor: pointer;
+  clip-path: inset(0 calc(100% * var(--leave, 0)) 0 0);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.stage[data-split] .stage__enter {
+  display: flex;
+}
+
+.stage__enter svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  transition: transform 0.45s var(--out);
+}
+
+.stage__enter:hover {
+  background: #fff;
+}
+
+.stage__enter:hover svg {
+  transform: translateY(5px);
+}
+
+.stage:not([data-ready]) .stage__enter {
+  opacity: 0;
 }
 
 .stage__projects {

@@ -12,7 +12,7 @@ function draw({ pinned, progress, time }: SceneFrame, el: HTMLElement) {
   const h = stage.clientHeight;
   const portrait = w < h;
   const rx = portrait ? w * 0.6 : w * 0.43;
-  const ry = portrait ? h * 0.36 : h * 0.37;
+  const ry = portrait ? h * 0.38 : h * 0.41;
   const tilt = portrait ? 0.24 : 0.16;
   const cos = Math.cos(tilt);
   const sin = Math.sin(tilt);

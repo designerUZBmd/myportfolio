@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import "./page.css";
 import type { HomeSettings } from "@/types/database";
 import type { HomeBrand, HomeDirection, HomeProject } from "@/components/home/types";
@@ -33,12 +32,11 @@ export default function HomeClient({
   const spare = fallback.settings;
   const portrait = s?.hero_image || spare.hero_image;
   const showcase = filled(s?.directions_marquee_images, spare.directions_marquee_images);
-  const glimpses = useMemo(() => [portrait, ...showcase.slice(0, 5)], [portrait, showcase]);
   const projects = filled(initialProjects, fallback.projects);
 
   return (
     <main className="home">
-      <HomeStage projects={projects} bio={s?.hero_bio || spare.hero_bio} glimpses={glimpses} />
+      <HomeStage projects={projects} bio={s?.hero_bio || spare.hero_bio} portrait={portrait} />
       <HomeStatement
         text={s?.process_text || spare.process_text}
         images={filled(s?.process_images, spare.process_images).slice(0, 3)}
