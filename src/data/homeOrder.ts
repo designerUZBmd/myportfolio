@@ -1,9 +1,13 @@
 /** Bosh sahifadagi loyihalar soni, qolganlari Portfolio sahifasida */
 export const HOME_LIMIT = 4;
 
-/** Adminda hech narsa belgilanmaganda bosh sahifada chiqmaydigan loyiha va uning o'rnidagisi */
-const HIDDEN = "kervanyol";
-const INSTEAD = "imperial";
+/** Bosh sahifadagi tartib, slug bo'yicha. Ro'yxatda yo'q loyihalar bulardan keyin turadi */
+const ORDER = ["motion-eld", "workspace", "imperial", "chacmac"];
+
+const rank = (slug: string) => {
+  const at = ORDER.indexOf(slug);
+  return at === -1 ? ORDER.length : at;
+};
 
 interface Candidate {
   slug: string;
@@ -15,11 +19,9 @@ interface Candidate {
  * Adminda "Bosh sahifada" deb belgilanganlar bo'lsa, faqat o'shalar chiqadi.
  */
 export function homeSlugs(cases: Candidate[]): string[] {
-  const marked = cases.filter((item) => item.is_featured).map((item) => item.slug);
-  if (marked.length > 0) return marked.slice(0, HOME_LIMIT);
-
-  const slugs = cases.map((item) => item.slug);
-  if (!slugs.includes(INSTEAD)) return slugs.filter((slug) => slug !== HIDDEN).slice(0, HOME_LIMIT);
-  const swapped = slugs.map((slug) => (slug === HIDDEN ? INSTEAD : slug));
-  return [...new Set(swapped)].slice(0, HOME_LIMIT);
+  const marked = cases.filter((item) => item.is_featured);
+  return (marked.length > 0 ? marked : cases)
+    .map((item) => item.slug)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, HOME_LIMIT);
 }

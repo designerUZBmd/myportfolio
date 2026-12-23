@@ -29,20 +29,20 @@
   },
   "projects": [
     {
-      "id": "1eadb6b3-4487-4370-aeb0-b99a6db31d39",
-      "title": "Workspace",
-      "category": "UX/UI & Product",
-      "year": "2026",
-      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789646947/ztu4quuycc6e4t29bk4y.webp",
-      "href": "/portfolio/uxui-product/workspace"
-    },
-    {
       "id": "dff80f86-4068-4f8e-ab8e-851eae5d51df",
       "title": "Motion ELD",
       "category": "Web & Creative Development",
       "year": "2026",
       "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789552912/zfrg2qjat5dqubvaxmgw.png",
       "href": "/portfolio/web-creative/motion-eld"
+    },
+    {
+      "id": "1eadb6b3-4487-4370-aeb0-b99a6db31d39",
+      "title": "Workspace",
+      "category": "UX/UI & Product",
+      "year": "2026",
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789646947/ztu4quuycc6e4t29bk4y.webp",
+      "href": "/portfolio/uxui-product/workspace"
     },
     {
       "id": "b02dbb3f-20ca-482e-9197-12d97817c19b",
@@ -53,28 +53,12 @@
       "href": "/portfolio/web-creative/imperial"
     },
     {
-      "id": "7697d22f-5166-4423-a64f-7fd8a2b169ae",
-      "title": "NRG PARK",
-      "category": "Web & Creative Development",
-      "year": "2022",
-      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789471736/uafiwm44lx0r2winwl0r.webp",
-      "href": "/portfolio/web-creative/nrg-park"
-    },
-    {
-      "id": "ca83bb00-5a7a-45b1-bda7-dc56d40a9ff9",
-      "title": "Kervanyol",
-      "category": "UX/UI & Product",
-      "year": "2020",
-      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789472340/sqliiahxkuo8hxq1wl8b.jpg",
-      "href": "/portfolio/uxui-product/kervanyol"
-    },
-    {
-      "id": "94497414-c34e-4994-855d-fdb0834de5c6",
-      "title": "NTP Freight",
-      "category": "UX/UI & Product",
+      "id": "7c63853a-cd2d-4927-9eb6-a360ead9f238",
+      "title": "CHACMAC",
+      "category": "Visual & Brand",
       "year": "2023",
-      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789374160/kpqlrg4xm5bzg5mdaevm.webp",
-      "href": "/portfolio/uxui-product/ntp-freight"
+      "image": "https://res.cloudinary.com/du4c1llzs/image/upload/v1789389594/ogrtv9prjmxqjxvdgj3b.webp",
+      "href": "/portfolio/visual-brand/chacmac"
     }
   ],
   "directions": [

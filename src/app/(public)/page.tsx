@@ -90,7 +90,7 @@ const getCachedHomeData = unstable_cache(
       return { settings: null, directions: [], brands: [], projects: [] };
     }
   },
-  ["home_page_full_data_cache_v2"],
+  ["home_page_full_data_cache_v3"],
   { revalidate: 3600, tags: ["home"] }
 );
 
