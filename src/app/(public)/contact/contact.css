@@ -74,6 +74,11 @@
   resize: none;
 }
 
+/* Fokusni ramka emas, qator ostidagi chiziq ko'rsatadi */
+.contact__line :is(input, textarea):focus-visible {
+  outline: none;
+}
+
 .contact__line ::placeholder {
   color: rgb(11 13 18 / 0.6);
   opacity: 1;
