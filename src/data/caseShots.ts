@@ -17,7 +17,7 @@ const SHOTS: Record<string, CaseShot[]> = {
   "motion-eld": [
     shot("motion-eld", "tablet", "Haydovchi qo'lidagi planshetda Motion ELD ilovasi"),
     shot("motion-eld", "laptop", "Motion ELD web panelidagi Logs sahifasi noutbukda"),
-    shot("motion-eld", "phones", "Motion ELD ilovasining bosh ekrani va menyusi telefonda"),
+    shot("motion-eld", "phone", "Haydovchi qo'lidagi telefonda Motion ELD ilovasining bosh ekrani"),
     shot("motion-eld", "close-up", "Planshetdagi ish vaqti grafigi yaqindan"),
   ],
 };
