@@ -8,6 +8,7 @@ import CaseOpening from "@/components/ov/CaseOpening";
 import NextCase from "@/components/ov/NextCase";
 import CoverMedia from "@/components/ov/CoverMedia";
 import LoopVideo from "@/components/ov/LoopVideo";
+import { shotsOf } from "@/data/caseShots";
 import { coverOf } from "@/data/covers";
 import { sizedImage, sizedSrcSet } from "@/lib/imageUrl";
 import "./CaseClient.css";
@@ -33,6 +34,7 @@ export default function CaseClient({
   const cover = coverOf({ href: item.slug });
   const category = categoryOf(item);
   const sections = (item.sections ?? []).filter((section) => section.content?.trim());
+  const shots = shotsOf(item.slug);
   const gallery = item.gallery ?? [];
 
   return (
@@ -71,8 +73,22 @@ export default function CaseClient({
         ))}
       </section>
 
-      {gallery.length > 0 && (
+      {shots.length + gallery.length > 0 && (
         <section className="case__gallery" data-nav-theme="light" aria-label="Loyiha ekranlari">
+          {shots.map((shot) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={shot.src}
+              src={shot.src}
+              srcSet={shot.srcSet}
+              sizes="100vw"
+              width={2240}
+              height={1400}
+              alt={shot.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
           {gallery.map((media, i) =>
             media.type === "video" ? (
               <LoopVideo key={i} src={media.url} />
